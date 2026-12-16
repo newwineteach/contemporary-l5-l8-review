@@ -97,11 +97,15 @@
       margin: 18px auto 0;
       padding: 0 20px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 10px;
     }
-    @media (max-width: 760px) {
+    @media (max-width: 900px) {
+      .stage-nav { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 600px) {
       .stage-nav { grid-template-columns: repeat(2, 1fr); }
+      .stage-tab[data-stage="5"] { grid-column: 1 / -1; }
     }
     .stage-tab {
       background: var(--surface);
@@ -651,6 +655,86 @@
     }
 
     .hidden { display: none !important; }
+
+    /* Stage 5: Mock Exam */
+    .exam-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, #f0fdfa 0%, #fffbeb 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+    }
+    .exam-timer {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-variant-numeric: tabular-nums;
+      background: #fff;
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .exam-score-box {
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .exam-score-box.show { display: block; }
+    .mc-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    @media (max-width: 600px) {
+      .mc-options { grid-template-columns: 1fr; }
+    }
+    .mc-opt {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.12s ease;
+    }
+    .mc-opt:hover { border-color: var(--primary); background: #f8fafc; }
+    .mc-opt.selected { border-color: var(--primary); background: #f0fdfa; }
+    .mc-opt.correct-opt { border-color: #16a34a; background: #dcfce7; color: #166534; }
+    .mc-opt.wrong-opt { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+    .exam-hanzi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 700px) {
+      .exam-hanzi-grid { grid-template-columns: 1fr; }
+    }
+    .exam-hanzi-card {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fcfcfb;
+    }
+    .exam-hanzi-card.correct { border-color: #86efac; background: #f0fdf4; }
+    .exam-hanzi-card.wrong { border-color: #fca5a5; background: #fef2f2; }
+
+    @media print {
+      .topbar, .stage-nav, .stage-pager, .exam-actions-bar { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
+    }
   </style>
 </head>
 <body>
@@ -699,6 +783,13 @@
         <span class="pill" id="stat-s4">0 / 18</span>
       </div>
       <div class="stage-tab-title">📖 閱讀理解問答</div>
+    </button>
+    <button class="stage-tab" data-stage="5">
+      <div class="stage-tab-top">
+        <span>第五階段</span>
+        <span class="pill" id="stat-s5">尚未交卷</span>
+      </div>
+      <div class="stage-tab-title">📝 期末模擬考</div>
     </button>
   </nav>
 
@@ -832,6 +923,28 @@
         </div>
       </div>
       <div id="s4-container"></div>
+    </section>
+
+    <!-- STAGE 5: MOCK EXAM -->
+    <section id="stage-5" class="stage-panel hidden">
+      <div class="exam-banner">
+        <div>
+          <h2 style="margin:0 0 4px; font-size:1.2rem; color:var(--primary-dark);">📝 《當代社會剪影》L5–L8 期末綜合模擬考（滿分 100 分）</h2>
+          <div style="font-size:0.9rem; color:var(--text-muted);">
+            包含：看拼音寫漢字 (20分) ＋ 綜合選詞填空 (20分) ＋ 語法四選一 (30分) ＋ 問答題 (30分)
+          </div>
+        </div>
+        <div class="exam-actions-bar" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="exam-timer" id="exam-timer">40:00</span>
+          <button class="btn btn-sm" id="exam-timer-toggle">▶ 開始計時</button>
+          <button class="btn btn-sm" id="exam-print">🖨️ 列印試卷</button>
+          <button class="btn btn-sm" id="exam-reset">🔄 重寫模擬考</button>
+          <button class="btn btn-primary btn-sm" id="exam-submit">✅ 交卷計分</button>
+        </div>
+      </div>
+
+      <div class="exam-score-box" id="exam-score-box"></div>
+      <div id="s5-container"></div>
     </section>
 
     <div class="stage-pager" id="stagePager">
@@ -1198,7 +1311,15 @@ let state = {
   s4Lesson: "L5",
   s4Answers: {},    // { rq5_1: "..." }
   s4Done: {},       // { rq5_1: true }
-  starred: {}       // { id: true }
+  starred: {},      // { id: true }
+  exam: {
+    hanzi: {},      // { eh1: "追求" }
+    cloze: {},      // { ec1: "永續" }
+    mc: {},         // { em1: "A" }
+    open: {},       // { eo1: "..." }
+    openScore: {},  // { eo1: 7 }
+    submitted: false
+  }
 };
 
 function loadState() {
@@ -1246,6 +1367,16 @@ function updateAllStats() {
 
   const reviewIds = getReviewItemIds();
   document.getElementById("reviewCount").textContent = reviewIds.length;
+
+  const s5Pill = document.getElementById("stat-s5");
+  if (s5Pill) {
+    if (state.exam && state.exam.submitted) {
+      const score = calcExamScore();
+      s5Pill.textContent = `${score.total} / 100 分`;
+    } else {
+      s5Pill.textContent = "尚未交卷";
+    }
+  }
 }
 
 function getReviewItemIds() {
@@ -1266,14 +1397,14 @@ let s1ActiveCharIdx = 0;
 let s1StrokeStacks = [];
 
 function goToStage(num, updateHash = true) {
-  const n = Math.min(4, Math.max(1, Number(num) || 1));
+  const n = Math.min(5, Math.max(1, Number(num) || 1));
   state.stage = n;
   document.querySelectorAll(".stage-tab").forEach(t => t.classList.toggle("active", Number(t.dataset.stage) === n));
   document.querySelectorAll(".stage-panel").forEach(p => p.classList.add("hidden"));
   document.getElementById(`stage-${n}`).classList.remove("hidden");
-  document.getElementById("pagerLabel").textContent = `第 ${n} 頁 / 共 4 頁`;
+  document.getElementById("pagerLabel").textContent = `第 ${n} 頁 / 共 5 頁`;
   document.getElementById("pagerPrev").disabled = n === 1;
-  document.getElementById("pagerNext").disabled = n === 4;
+  document.getElementById("pagerNext").disabled = n === 5;
   if (updateHash && location.hash !== `#stage${n}`) {
     history.replaceState(null, "", `#stage${n}`);
   }
@@ -1287,7 +1418,7 @@ document.querySelectorAll(".stage-tab").forEach(btn => {
 document.getElementById("pagerPrev").addEventListener("click", () => goToStage(state.stage - 1));
 document.getElementById("pagerNext").addEventListener("click", () => goToStage(state.stage + 1));
 window.addEventListener("hashchange", () => {
-  const m = location.hash.match(/^#stage([1-4])$/);
+  const m = location.hash.match(/^#stage([1-5])$/);
   if (m) goToStage(Number(m[1]), false);
 });
 
@@ -1932,14 +2063,427 @@ document.getElementById("reviewModal").addEventListener("click", (e) => {
   if (e.target.id === "reviewModal") document.getElementById("reviewModal").classList.remove("open");
 });
 
+// ==================== STAGE 5: MOCK EXAM ====================
+const MOCK_EXAM = {
+  hanzi: [
+    { id:"eh1", lesson:"L5", pinyin:"zhuīqiú", word:"追求", hint:"不盲目＿＿流行，找出適合自己的風格。" },
+    { id:"eh2", lesson:"L5", pinyin:"rónghé", word:"融合", hint:"把過去的經典與現代設計＿＿在一起。" },
+    { id:"eh3", lesson:"L5", pinyin:"yǒngxù", word:"永續", hint:"減少浪費也是一種＿＿的生活態度。" },
+    { id:"eh4", lesson:"L6", pinyin:"chángtú", word:"長途", hint:"進口食材經過＿＿運送，會產生更多二氧化碳。" },
+    { id:"eh5", lesson:"L6", pinyin:"tòumíng", word:"透明", hint:"生產過程越＿＿，消費者越安心。" },
+    { id:"eh6", lesson:"L6", pinyin:"chōngjí", word:"衝擊", hint:"外國低成本蔬果對台灣小農造成很大的＿＿。" },
+    { id:"eh7", lesson:"L7", pinyin:"lěijī", word:"累積", hint:"洛克菲勒認為財富只是努力工作後＿＿的副產品。" },
+    { id:"eh8", lesson:"L7", pinyin:"gòngxiàn", word:"貢獻", hint:"相信自己的工作對社會有＿＿，就能保持熱情。" },
+    { id:"eh9", lesson:"L8", pinyin:"xìnrèn", word:"信任", hint:"周亞思常來幫忙，慢慢得到了昭娘的＿＿。" },
+    { id:"eh10", lesson:"L8", pinyin:"zérèn", word:"責任", hint:"傷害別人之後，應該負起應有的＿＿。" }
+  ],
+  cloze: {
+    bank: ["趨勢", "永續", "里程", "透明", "樂趣", "義務", "職場", "信任", "承諾", "責任", "經典", "困境"],
+    segments: [
+      "今年大學畢業的林安琪，即將踏入（1）", "，她決定選擇一家推動環保理念的新創公司。對安琪來說，現代年輕人已經不再只追求「錢多、事少、離家近」，把工作當作一種（2）", "，才能在每天的忙碌中保持熱情。這家公司專門協助台灣小農銷售當季蔬果，不僅減少了食物（3）", "，也讓產地到餐桌的過程更加（4）", "。在設計產品包裝時，團隊也結合了懷舊元素與現代技術，做出既有文化感又符合（5）", "精神的禮盒，成為市場上最受歡迎的流行（6）", "之一。不過，創業初期大家也常遇到資金與行銷上的（7）", "。安琪提醒自己，既然對合作的農民作出了（8）", "，就必須用心經營、不辜負對方的（9）", "，為自己的每一個決定負起（10）", "。"
+    ],
+    items: [
+      { id:"ec1", num:1, answer:"職場", explain:"「踏入職場」為 L7 核心搭配。" },
+      { id:"ec2", num:2, answer:"樂趣", explain:"對應 L7「把工作當作一種樂趣」。" },
+      { id:"ec3", num:3, answer:"里程", explain:"對應 L6「減少食物里程」。" },
+      { id:"ec4", num:4, answer:"透明", explain:"對應 L6「過程越透明，消費者越安心」。" },
+      { id:"ec5", num:5, answer:"永續", explain:"對應 L5「環保與永續精神」。" },
+      { id:"ec6", num:6, answer:"趨勢", explain:"對應 L5「流行趨勢」。" },
+      { id:"ec7", num:7, answer:"困境", explain:"對應 L8「遇到／陷入困境」。" },
+      { id:"ec8", num:8, answer:"承諾", explain:"對應 L8「作出承諾」。" },
+      { id:"ec9", num:9, answer:"信任", explain:"對應 L8「不辜負對方的信任」。" },
+      { id:"ec10", num:10, answer:"責任", explain:"對應 L8「負起責任」。" }
+    ]
+  },
+  mc: [
+    {
+      id:"em1", lesson:"L5",
+      q:"1. ＿＿＿服裝＿＿＿，每個季節都會出現新的設計，但真正經典的風格卻能保存下來。",
+      options: { A:"由於……的關係", B:"拿……來說", C:"把……當作", D:"只不過……而已" },
+      answer:"B", explain:"「拿＋名詞＋來說」用於舉例說明。"
+    },
+    {
+      id:"em2", lesson:"L5",
+      q:"2. 真正的經典設計＿＿＿經過一、二十年，＿＿＿能再次受到年輕人的喜愛。",
+      options: { A:"就算……也", B:"為了……就", C:"由於……因此", D:"把……當作" },
+      answer:"A", explain:"「就算……，也……」表示讓步條件下結果依然成立。"
+    },
+    {
+      id:"em3", lesson:"L5",
+      q:"3. 現代人追隨每季的快時尚，＿＿＿容易造成衣櫃裡堆滿過時卻沒穿幾次的衣服。",
+      options: { A:"竟然", B:"此外", C:"往往", D:"才" },
+      answer:"C", explain:"「往往」表示根據經驗，多數情況下會如此。"
+    },
+    {
+      id:"em4", lesson:"L6",
+      q:"4. ＿＿＿全球貿易發達與交通便利＿＿＿，我們在超市一年四季都買得到各國的水果。",
+      options: { A:"不論……都", B:"就算……也", C:"由於……的關係", D:"把……當作" },
+      answer:"C", explain:"「由於……的關係」用來說明造成某現象的原因。"
+    },
+    {
+      id:"em5", lesson:"L6",
+      q:"5. 選擇當地當季的食物可以減少二氧化碳排放；＿＿＿，也能直接支持台灣小農的收入。",
+      options: { A:"此外", B:"竟然", C:"往往", D:"而已" },
+      answer:"A", explain:"「此外」用來補充第二個並列的優點或理由。"
+    },
+    {
+      id:"em6", lesson:"L6",
+      q:"6. ＿＿＿是選擇復古穿搭，還是支持地產地消，只要多一點環保意識，每個人＿＿＿能為地球盡一份力。",
+      options: { A:"為了……就", B:"就算……才", C:"由於……都", D:"不論……都" },
+      answer:"D", explain:"「不論 A 還是 B，都……」表示在任何情況下結果都相同。"
+    },
+    {
+      id:"em7", lesson:"L7",
+      q:"7. 進入社會以後，每天工作 8 小時，工作時間差不多＿＿＿一天＿＿＿。",
+      options: { A:"占了……的三分之一", B:"成為……的副產品", C:"當作……的二分之一", D:"保持……的三分之一" },
+      answer:"A", explain:"8÷24 = 三分之一，「占（……的）X分之Y」表示比例。"
+    },
+    {
+      id:"em8", lesson:"L7",
+      q:"8. 在洛克菲勒看來，金錢收入＿＿＿是努力工作後的副產品＿＿＿，實現自我才更重要。",
+      options: { A:"拿……來說", B:"只不過……而已", C:"為了……就", D:"竟然……而已" },
+      answer:"B", explain:"「只不過……而已」表示「僅僅是這樣」。"
+    },
+    {
+      id:"em9", lesson:"L8",
+      q:"9. 昭娘＿＿＿讓孩子過更好的生活，＿＿＿把辛苦存下的積蓄交給周亞思去做生意。",
+      options: { A:"就算……也", B:"只不過……而已", C:"為了……就", D:"由於……才" },
+      answer:"C", explain:"「為了＋目的，就＋行動」表示為了達成目的而採取行動。"
+    },
+    {
+      id:"em10", lesson:"L8",
+      q:"10. 賣粽子的攤販夜裡收了錢不以為意，到了白天才察覺，那些錢＿＿＿是祭拜用的紙錢。",
+      options: { A:"往往", B:"此外", C:"竟然", D:"不論" },
+      answer:"C", explain:"「竟然」表達出乎意料之外的驚訝。"
+    }
+  ],
+  open: [
+    {
+      id:"eo1", lesson:"L5", maxScore:7,
+      q:"1. 【L5 指定語法】你認為「流行」和「經典」有什麼不同？請使用「拿……來說」與「就算……，也……」寫出 2–3 句回答。",
+      ans:"<span class='hl'>拿</span>服裝<span class='hl'>來說</span>，一般的流行具有時間性，過了一兩季就容易過時；但經典的設計<span class='hl'>就算</span>經過很長的時間，<span class='hl'>也</span>依然有獨特的風格，不會被淘汰。",
+      tip:"必須同時包含「拿……來說」和「就算……，也……」，且有具體比較。"
+    },
+    {
+      id:"eo2", lesson:"L6", maxScore:7,
+      q:"2. 【L6 指定語法】為什麼台灣近年積極推廣「地產地消」？請使用「由於……的關係」與「此外」說明兩個理由。",
+      ans:"<span class='hl'>由於</span>進口食物長途運送會浪費能源並製造二氧化碳<span class='hl'>的關係</span>，推行地產地消可以保護環境。<span class='hl'>此外</span>，選擇當地生產的蔬果也比較新鮮透明，還能支持台灣小農。",
+      tip:"先用「由於……的關係」寫一個理由，再用「此外」補充第二個理由。"
+    },
+    {
+      id:"eo3", lesson:"L7", maxScore:8,
+      q:"3. 【L7 指定語法】如果一份工作「錢多、事少、離家近」，但你完全沒有熱情，你會怎麼看待？請使用「把……當作……」與「只不過……而已」回答。",
+      ans:"對我來說，高薪<span class='hl'>只不過</span>是工作的條件之一<span class='hl'>而已</span>。如果我無法<span class='hl'>把</span>這份工作<span class='hl'>當作</span>發揮能力與實現自我的舞台，每天上班就會像義務一樣痛苦，很難長久。",
+      tip:"須包含「把……當作……」與「只不過……而已」，並點出工作態度與價值。"
+    },
+    {
+      id:"eo4", lesson:"L8", maxScore:8,
+      q:"4. 【L8 閱讀與立場】讀完〈林投樹下的身影〉後，請簡述昭娘受騙的經過（用「……，才……」），並說說你認為周亞思應該負起什麼責任。",
+      ans:"周亞思拿了昭娘的積蓄離開後一直沒有音訊，昭娘等了很久<span class='hl'>才</span>發現自己被騙了。我認為周亞思應該負起<span class='hl'>歸還騙走的錢財、公開道歉並承擔法律或道德後果</span>的責任。",
+      tip:"須區分故事內容與個人立場，且正確使用「……，才……」。"
+    }
+  ]
+};
+
+function calcExamScore() {
+  let hanziScore = 0;
+  MOCK_EXAM.hanzi.forEach(h => {
+    if ((state.exam.hanzi[h.id] || "").trim() === h.word) hanziScore += 2;
+  });
+  let clozeScore = 0;
+  MOCK_EXAM.cloze.items.forEach(it => {
+    if (state.exam.cloze[it.id] === it.answer) clozeScore += 2;
+  });
+  let mcScore = 0;
+  MOCK_EXAM.mc.forEach(q => {
+    if (state.exam.mc[q.id] === q.answer) mcScore += 3;
+  });
+  let openScore = 0;
+  MOCK_EXAM.open.forEach(q => {
+    openScore += Number(state.exam.openScore[q.id] || 0);
+  });
+  const objective = hanziScore + clozeScore + mcScore;
+  return { hanziScore, clozeScore, mcScore, objective, openScore, total: objective + openScore };
+}
+
+function renderStage5() {
+  const container = document.getElementById("s5-container");
+  const scoreBox = document.getElementById("exam-score-box");
+  const submitted = !!(state.exam && state.exam.submitted);
+
+  if (submitted) {
+    const s = calcExamScore();
+    scoreBox.classList.add("show");
+    scoreBox.innerHTML = `
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+        <div>
+          <div style="font-size:0.9rem; color:#166534; font-weight:700;">模擬考成績統計</div>
+          <div style="font-size:1.6rem; font-weight:800; color:#166534;">總分：${s.total} / 100 分</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; font-size:0.9rem;">
+          <span class="pill" style="background:#fff; color:var(--text);">漢字聽寫：${s.hanziScore} / 20</span>
+          <span class="pill" style="background:#fff; color:var(--text);">選詞填空：${s.clozeScore} / 20</span>
+          <span class="pill" style="background:#fff; color:var(--text);">語法選擇：${s.mcScore} / 30</span>
+          <span class="pill" style="background:#fff; color:var(--text);">問答自評：${s.openScore} / 30</span>
+        </div>
+      </div>
+    `;
+  } else {
+    scoreBox.classList.remove("show");
+    scoreBox.innerHTML = "";
+  }
+
+  container.innerHTML = "";
+
+  // Part 1: Hanzi (20 pts)
+  const card1 = document.createElement("div");
+  card1.className = "card";
+  card1.innerHTML = `<h3 style="margin-top:0; color:var(--primary-dark);">第一大題：看拼音寫漢字（每題 2 分，共 20 分）</h3>`;
+  const grid1 = document.createElement("div");
+  grid1.className = "exam-hanzi-grid";
+  MOCK_EXAM.hanzi.forEach((h, idx) => {
+    const val = state.exam.hanzi[h.id] || "";
+    const isOk = submitted && val.trim() === h.word;
+    const isBad = submitted && val.trim() !== h.word;
+    const item = document.createElement("div");
+    item.className = "exam-hanzi-card" + (isOk ? " correct" : isBad ? " wrong" : "");
+    item.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+        <div>
+          <span class="lesson-tag ${h.lesson.toLowerCase()}">${h.lesson}</span>
+          <strong style="margin-left:6px; font-size:1.1rem; color:var(--primary-dark);">${idx + 1}. ${h.pinyin}</strong>
+        </div>
+        <button class="btn btn-sm" type="button" data-speak="${h.word}">🔊 發音</button>
+      </div>
+      <div style="font-size:0.86rem; color:var(--text-muted); margin-bottom:8px;">${h.hint}</div>
+      <input type="text" class="answer-input" placeholder="請輸入漢字…" value="${val.replace(/"/g, '&quot;')}" />
+      ${submitted ? `
+        <div style="margin-top:6px; font-size:0.88rem; font-weight:700;">
+          ${isOk ? `<span style="color:var(--success);">✅ 正確（+2分）</span>` : `<span style="color:var(--danger);">❌ 正確答案：${h.word}</span>`}
+        </div>
+      ` : ""}
+    `;
+    item.querySelector("[data-speak]").addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) return;
+      const utter = new SpeechSynthesisUtterance(h.word);
+      utter.lang = "zh-TW";
+      utter.rate = 0.85;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utter);
+    });
+    item.querySelector("input").addEventListener("input", (e) => {
+      state.exam.hanzi[h.id] = e.target.value;
+      saveState();
+    });
+    grid1.appendChild(item);
+  });
+  card1.appendChild(grid1);
+  container.appendChild(card1);
+
+  // Part 2: Comprehensive Cloze (20 pts)
+  const card2 = document.createElement("div");
+  card2.className = "card";
+  card2.innerHTML = `
+    <h3 style="margin-top:0; color:var(--primary-dark);">第二大題：綜合篇章選詞填空（每格 2 分，共 20 分）</h3>
+    <div style="font-size:0.88rem; color:var(--text-muted); margin-bottom:10px;">
+      請從每格的下拉選單中選出最適合的詞語（共有 12 個選項，含 2 個干擾詞）。
+    </div>
+  `;
+  const usedExamCloze = new Set(Object.values(state.exam.cloze).filter(Boolean));
+  const pBox = document.createElement("div");
+  pBox.className = "cloze-passage-box";
+  let ecIdx = 0;
+  MOCK_EXAM.cloze.segments.forEach(seg => {
+    pBox.appendChild(document.createTextNode(seg));
+    if (ecIdx < MOCK_EXAM.cloze.items.length) {
+      const it = MOCK_EXAM.cloze.items[ecIdx++];
+      const userVal = state.exam.cloze[it.id] || "";
+      const sel = document.createElement("select");
+      sel.className = "cloze-select" + (userVal ? " filled" : "");
+      const emptyOpt = document.createElement("option");
+      emptyOpt.value = "";
+      emptyOpt.textContent = `(${it.num}) 請選擇`;
+      sel.appendChild(emptyOpt);
+      MOCK_EXAM.cloze.bank.forEach(w => {
+        const opt = document.createElement("option");
+        opt.value = w;
+        const usedElsewhere = usedExamCloze.has(w) && userVal !== w;
+        opt.textContent = usedElsewhere ? `${w}（已選）` : w;
+        if (userVal === w) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener("change", (e) => {
+        if (e.target.value) state.exam.cloze[it.id] = e.target.value;
+        else delete state.exam.cloze[it.id];
+        saveState();
+        renderStage5();
+      });
+      pBox.appendChild(sel);
+    }
+  });
+  card2.appendChild(pBox);
+
+  if (submitted) {
+    const resList = document.createElement("div");
+    MOCK_EXAM.cloze.items.forEach(it => {
+      const u = state.exam.cloze[it.id] || "未作答";
+      const ok = u === it.answer;
+      const row = document.createElement("div");
+      row.style.cssText = "font-size:0.9rem; padding:6px 10px; border-radius:8px; margin-bottom:6px; background:" + (ok ? "#f0fdf4;" : "#fef2f2;");
+      row.innerHTML = `<strong>(${it.num})</strong> ${ok ? `✅ ${u}（+2分）` : `❌ 你的答案：${u} ｜ 正解：<strong>${it.answer}</strong>`} <span style="color:var(--text-muted);">— ${it.explain}</span>`;
+      resList.appendChild(row);
+    });
+    card2.appendChild(resList);
+  }
+  container.appendChild(card2);
+
+  // Part 3: Multiple Choice (30 pts)
+  const card3 = document.createElement("div");
+  card3.className = "card";
+  card3.innerHTML = `<h3 style="margin-top:0; color:var(--primary-dark);">第三大題：語法四選一（每題 3 分，共 30 分）</h3>`;
+  MOCK_EXAM.mc.forEach(q => {
+    const userChoice = state.exam.mc[q.id] || "";
+    const qDiv = document.createElement("div");
+    qDiv.className = "q-block";
+    qDiv.innerHTML = `
+      <div class="q-prompt"><span class="lesson-tag ${q.lesson.toLowerCase()}" style="margin-right:6px;">${q.lesson}</span>${q.q}</div>
+      <div class="mc-options"></div>
+      ${submitted ? `
+        <div style="margin-top:8px; font-size:0.9rem;">
+          ${userChoice === q.answer
+            ? `<span style="color:var(--success); font-weight:700;">✅ 正確（+3分）</span>`
+            : `<span style="color:var(--danger); font-weight:700;">❌ 正確答案：(${q.answer})</span>`}
+          <span style="color:var(--text-muted); margin-left:8px;">｜ ${q.explain}</span>
+        </div>
+      ` : ""}
+    `;
+    const optWrap = qDiv.querySelector(".mc-options");
+    Object.entries(q.options).forEach(([key, text]) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      let cls = "mc-opt";
+      if (!submitted && userChoice === key) cls += " selected";
+      if (submitted) {
+        if (key === q.answer) cls += " correct-opt";
+        else if (userChoice === key && key !== q.answer) cls += " wrong-opt";
+      }
+      btn.className = cls;
+      btn.textContent = `(${key}) ${text}`;
+      btn.addEventListener("click", () => {
+        state.exam.mc[q.id] = key;
+        saveState();
+        renderStage5();
+      });
+      optWrap.appendChild(btn);
+    });
+    card3.appendChild(qDiv);
+  });
+  container.appendChild(card3);
+
+  // Part 4: Open-ended Grammar & Reading (30 pts)
+  const card4 = document.createElement("div");
+  card4.className = "card";
+  card4.innerHTML = `<h3 style="margin-top:0; color:var(--primary-dark);">第四大題：指定語法問答與閱讀理解（共 30 分，交卷後可對照標準自評）</h3>`;
+  MOCK_EXAM.open.forEach(q => {
+    const val = state.exam.open[q.id] || "";
+    const curScore = Number(state.exam.openScore[q.id] || 0);
+    const qDiv = document.createElement("div");
+    qDiv.className = "q-block";
+    let scoreOpts = "";
+    for (let i = 0; i <= q.maxScore; i++) {
+      scoreOpts += `<option value="${i}" ${curScore === i ? "selected" : ""}>${i} 分</option>`;
+    }
+    qDiv.innerHTML = `
+      <div class="q-prompt"><span class="lesson-tag ${q.lesson.toLowerCase()}" style="margin-right:6px;">${q.lesson}</span>${q.q} <span style="color:var(--text-muted); font-size:0.85rem;">(${q.maxScore}分)</span></div>
+      <textarea class="answer-input" rows="3" placeholder="請寫出完整回答…">${val}</textarea>
+      <div class="model-answer ${submitted ? "show" : ""}">
+        <div><strong>參考答案：</strong>${q.ans}</div>
+        <div style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">💡 評分重點：${q.tip}</div>
+        <div style="margin-top:8px; display:flex; align-items:center; gap:8px;">
+          <label style="font-weight:700; font-size:0.88rem;">自評得分：</label>
+          <select class="cloze-select" style="min-width:84px;">${scoreOpts}</select>
+        </div>
+      </div>
+    `;
+    qDiv.querySelector("textarea").addEventListener("input", (e) => {
+      state.exam.open[q.id] = e.target.value;
+      saveState();
+    });
+    qDiv.querySelector("select").addEventListener("change", (e) => {
+      state.exam.openScore[q.id] = Number(e.target.value);
+      saveState();
+      renderStage5();
+    });
+    card4.appendChild(qDiv);
+  });
+  container.appendChild(card4);
+}
+
+let examSecondsLeft = 40 * 60;
+let examTimerId = null;
+function updateTimerDisplay() {
+  const m = String(Math.floor(examSecondsLeft / 60)).padStart(2, "0");
+  const s = String(examSecondsLeft % 60).padStart(2, "0");
+  document.getElementById("exam-timer").textContent = `${m}:${s}`;
+}
+document.getElementById("exam-timer-toggle").addEventListener("click", () => {
+  const btn = document.getElementById("exam-timer-toggle");
+  if (examTimerId) {
+    clearInterval(examTimerId);
+    examTimerId = null;
+    btn.textContent = "▶ 繼續計時";
+  } else {
+    btn.textContent = "⏸ 暫停計時";
+    examTimerId = setInterval(() => {
+      if (examSecondsLeft > 0) {
+        examSecondsLeft--;
+        updateTimerDisplay();
+      } else {
+        clearInterval(examTimerId);
+        examTimerId = null;
+        btn.textContent = "⏰ 時間到";
+        alert("模擬考時間到！請按「交卷計分」檢查答案。");
+      }
+    }, 1000);
+  }
+});
+document.getElementById("exam-print").addEventListener("click", () => window.print());
+document.getElementById("exam-submit").addEventListener("click", () => {
+  state.exam.submitted = true;
+  if (examTimerId) {
+    clearInterval(examTimerId);
+    examTimerId = null;
+    document.getElementById("exam-timer-toggle").textContent = "▶ 開始計時";
+  }
+  saveState();
+  renderStage5();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+document.getElementById("exam-reset").addEventListener("click", () => {
+  if (confirm("確定要清空模擬考的作答紀錄並重新計時嗎？")) {
+    state.exam = { hanzi: {}, cloze: {}, mc: {}, open: {}, openScore: {}, submitted: false };
+    examSecondsLeft = 40 * 60;
+    updateTimerDisplay();
+    if (examTimerId) {
+      clearInterval(examTimerId);
+      examTimerId = null;
+      document.getElementById("exam-timer-toggle").textContent = "▶ 開始計時";
+    }
+    saveState();
+    renderStage5();
+  }
+});
+
 // ==================== INIT ====================
 loadState();
-const hashMatch = location.hash.match(/^#stage([1-4])$/);
+if (!state.exam) state.exam = { hanzi: {}, cloze: {}, mc: {}, open: {}, openScore: {}, submitted: false };
+const hashMatch = location.hash.match(/^#stage([1-5])$/);
 goToStage(hashMatch ? Number(hashMatch[1]) : state.stage, false);
 renderStage1();
 renderStage2();
 renderStage3();
 renderStage4();
+renderStage5();
 updateAllStats();
 </script>
 </body>

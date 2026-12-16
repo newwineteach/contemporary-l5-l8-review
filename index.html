@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>當代社會剪影 L5–L8 期末考四階段複習</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --surface-alt: #f0ece3;
+      --border: #e2dcd0;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --primary: #0f766e;
+      --primary-light: #ccfbf1;
+      --primary-dark: #115e59;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+      --font-sans: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      --font-kai: "BiauKai", "DFKai-SB", "標楷體", "Kaiti TC", "STKaiti", serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    body.projector-mode {
+      font-size: 19px;
+    }
+    body.projector-mode .q-prompt,
+    body.projector-mode .reading-text,
+    body.projector-mode .cloze-sentence {
+      font-size: 1.2rem;
+    }
+
+    /* Header & Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Stage Tabs */
+    .stage-nav {
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 760px) {
+      .stage-nav { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stage-tab {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: inherit;
+    }
+    .stage-tab:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .stage-tab.active {
+      border-color: var(--primary);
+      background: #f0fdfa;
+      box-shadow: var(--shadow);
+    }
+    .stage-tab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .stage-tab.active .stage-tab-top {
+      color: var(--primary-dark);
+    }
+    .stage-tab-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+    .stage-tab.active .pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 18px auto 60px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-alt); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-success {
+      background: var(--success-light);
+      border-color: #86efac;
+      color: #166534;
+    }
+    .btn-danger {
+      background: var(--danger-light);
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+    .btn-star {
+      background: #fff;
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+    .btn-star.starred {
+      background: var(--accent-light);
+      border-color: #fcd34d;
+      color: #b45309;
+    }
+    .btn-sm { padding: 5px 10px; font-size: 0.82rem; }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Stage 1: Hanzi Writing */
+    .hanzi-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 16px;
+    }
+    .word-list {
+      max-height: 580px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 4px;
+    }
+    @media (max-width: 860px) {
+      .hanzi-layout { grid-template-columns: 1fr; }
+      .word-list-card { display: none; }
+      .mobile-word-select-wrap { display: flex !important; }
+    }
+    .mobile-word-select-wrap {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .mobile-word-select {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 16px;
+      background: #fff;
+      font-weight: 600;
+    }
+    .char-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .char-tab-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .char-tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .canvas-row.single-focus {
+      justify-content: center;
+    }
+    .canvas-row.single-focus .char-box {
+      width: min(76vw, 270px);
+      height: min(76vw, 270px);
+    }
+    .canvas-row.single-focus .char-box .ghost-char {
+      font-size: min(56vw, 200px);
+    }
+    .stage-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .word-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .word-item:hover { background: var(--surface-alt); }
+    .word-item.active {
+      border-color: var(--primary);
+      background: #f0fdfa;
+      font-weight: 700;
+    }
+    .word-item-status {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.85rem;
+    }
+    .lesson-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+    .lesson-tag.l5 { background: #fce7f3; color: #9d174d; }
+    .lesson-tag.l6 { background: #dcfce7; color: #166534; }
+    .lesson-tag.l7 { background: #dbeafe; color: #1e40af; }
+    .lesson-tag.l8 { background: #fef3c7; color: #92400e; }
+
+    .pinyin-display {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      letter-spacing: 0.5px;
+      margin: 6px 0;
+    }
+    .canvas-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .char-box {
+      position: relative;
+      width: clamp(112px, 28vw, 150px);
+      height: clamp(112px, 28vw, 150px);
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      background: #fff;
+      overflow: hidden;
+      touch-action: none;
+    }
+    .char-box svg.grid-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .char-box .ghost-char {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-kai);
+      font-size: clamp(82px, 21vw, 112px);
+      color: rgba(15, 118, 110, 0.22);
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+    }
+    .char-box canvas {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    .answer-reveal-box {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      display: none;
+    }
+    .answer-reveal-box.show { display: block; }
+    .big-hanzi {
+      font-family: var(--font-kai);
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      letter-spacing: 6px;
+    }
+
+    /* Stage 2: Cloze */
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .bank-chip {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-family: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .bank-chip:hover { border-color: var(--primary); color: var(--primary); }
+    .bank-chip.used { opacity: 0.45; }
+
+    .cloze-passage-box {
+      background: #faf8f5;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      font-size: 1.03rem;
+      line-height: 1.9;
+    }
+    .cloze-item {
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .cloze-item.correct { border-color: #86efac; background: #f0fdf4; }
+    .cloze-item.wrong { border-color: #fca5a5; background: #fef2f2; }
+    .cloze-blank {
+      display: inline-block;
+      min-width: 96px;
+      padding: 2px 10px;
+      margin: 0 4px;
+      border-bottom: 2px solid var(--primary);
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-align: center;
+      cursor: pointer;
+      background: #f8fafc;
+      border-radius: 4px 4px 0 0;
+    }
+    .cloze-blank.active-blank {
+      background: var(--primary-light);
+      outline: 2px solid var(--primary);
+    }
+
+    /* Stage 3 & 4: Grammar & Reading */
+    .pattern-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--surface-alt);
+    }
+    .pattern-badge {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 4px 12px;
+      border-radius: 8px;
+    }
+    .q-block {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      background: #fcfcfb;
+    }
+    .q-prompt {
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+    textarea.answer-input, input.answer-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 16px;
+      resize: vertical;
+      background: #fff;
+    }
+    @media (max-width: 600px) {
+      .topbar { padding: 10px 12px; }
+      .brand h1 { font-size: 0.98rem; }
+      .stage-nav { padding: 0 12px; gap: 8px; }
+      .stage-tab { padding: 10px; }
+      .stage-tab-title { font-size: 0.92rem; }
+      .container { padding: 0 12px; }
+      .card { padding: 14px; }
+      .btn { min-height: 40px; }
+      .pinyin-display { font-size: 1.75rem; }
+    }
+    textarea.answer-input:focus, input.answer-input:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+    .model-answer {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #f0fdfa;
+      border-left: 4px solid var(--primary);
+      display: none;
+    }
+    .model-answer.show { display: block; }
+    .hl {
+      background: #fef08a;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .reading-text {
+      background: #faf8f5;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      padding: 16px 18px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+      line-height: 1.85;
+    }
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .mindmap-node {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+    .mindmap-node strong {
+      display: block;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+
+    /* Modal for Difficult Questions Review */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">L5–L8 期末複習</span>
+        <h1>當代社會剪影：復古風・地產地消・工作態度・林投樹下的身影</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-star" id="btnOpenReview">
+          ⭐ 難題 / 錯題總覽 (<span id="reviewCount">0</span>)
+        </button>
+        <button class="btn" id="btnProjector">🖥️ 投影放大</button>
+        <button class="btn" id="btnReset">🔄 重置紀錄</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="stage-nav">
+    <button class="stage-tab active" data-stage="1">
+      <div class="stage-tab-top">
+        <span>第一階段</span>
+        <span class="pill" id="stat-s1">0 / 60</span>
+      </div>
+      <div class="stage-tab-title">✍️ 漢字聽寫與手寫</div>
+    </button>
+    <button class="stage-tab" data-stage="2">
+      <div class="stage-tab-top">
+        <span>第二階段</span>
+        <span class="pill" id="stat-s2">0 / 28</span>
+      </div>
+      <div class="stage-tab-title">🧩 選詞填空練習</div>
+    </button>
+    <button class="stage-tab" data-stage="3">
+      <div class="stage-tab-top">
+        <span>第三階段</span>
+        <span class="pill" id="stat-s3">0 / 26</span>
+      </div>
+      <div class="stage-tab-title">💬 用文法回答問題</div>
+    </button>
+    <button class="stage-tab" data-stage="4">
+      <div class="stage-tab-top">
+        <span>第四階段</span>
+        <span class="pill" id="stat-s4">0 / 18</span>
+      </div>
+      <div class="stage-tab-title">📖 閱讀理解問答</div>
+    </button>
+  </nav>
+
+  <main class="container">
+    <!-- STAGE 1: HANZI -->
+    <section id="stage-1" class="stage-panel">
+      <div class="filter-bar">
+        <div class="filter-group" id="s1-filters">
+          <button class="filter-btn active" data-filter="all">全部 (60詞)</button>
+          <button class="filter-btn" data-filter="L5">第五課 (15)</button>
+          <button class="filter-btn" data-filter="L6">第六課 (15)</button>
+          <button class="filter-btn" data-filter="L7">第七課 (15)</button>
+          <button class="filter-btn" data-filter="L8">第八課 (15)</button>
+          <button class="filter-btn" data-filter="starred">⭐ 只看難題</button>
+        </div>
+        <div style="font-size:0.88rem; color:var(--text-muted);">
+          提示：看著拼音在田字格手寫，再按「檢查答案」對照筆畫！
+        </div>
+      </div>
+
+      <div class="hanzi-layout">
+        <div class="card word-list-card" style="padding:12px;">
+          <div style="font-weight:700; margin-bottom:8px; font-size:0.95rem;">生詞清單</div>
+          <div class="word-list" id="s1-word-list"></div>
+        </div>
+
+        <div class="card" id="s1-workspace">
+          <div class="mobile-word-select-wrap">
+            <select id="s1-mobile-select" class="mobile-word-select" aria-label="選擇生詞"></select>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <span class="lesson-tag" id="s1-lesson-tag">第五課</span>
+              <span style="margin-left:8px; color:var(--text-muted); font-size:0.9rem;" id="s1-counter">1 / 60</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-sm" id="s1-prev">⬅️ 上一詞</button>
+              <button class="btn btn-sm" id="s1-next">下一詞 ➡️</button>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:10px;">
+            <div class="pinyin-display" id="s1-pinyin">fùgǔfēng</div>
+            <button class="btn btn-sm" id="s1-speak">🔊 聽發音</button>
+            <button class="btn btn-sm" id="s1-toggle-hint">💡 語境提示</button>
+            <button class="btn btn-sm" id="s1-toggle-mode">📱 單字大格</button>
+          </div>
+          <div id="s1-hint-box" class="hidden" style="color:var(--text-muted); font-size:0.95rem; margin-bottom:6px;"></div>
+
+          <div class="char-tabs hidden" id="s1-char-tabs"></div>
+          <div class="canvas-row" id="s1-canvases"></div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px;">
+            <button class="btn btn-sm" id="s1-undo">↶ 復原一筆</button>
+            <button class="btn btn-sm" id="s1-clear">🧹 清除重寫</button>
+            <button class="btn btn-sm" id="s1-toggle-ghost">👁️ 描紅參考</button>
+            <button class="btn btn-primary" id="s1-check">✅ 檢查標準答案</button>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
+            <input type="text" id="s1-type-input" class="answer-input" style="max-width:240px;" placeholder="也可用鍵盤輸入漢字核對…" />
+            <button class="btn btn-sm" id="s1-type-check">核對打字</button>
+            <span id="s1-type-result" style="font-weight:700; font-size:0.9rem;"></span>
+          </div>
+
+          <div class="answer-reveal-box" id="s1-answer-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div>
+                <div style="font-size:0.85rem; color:var(--primary-dark); font-weight:700;">標準漢字</div>
+                <div class="big-hanzi" id="s1-answer-hanzi">復古風</div>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-success btn-sm" id="s1-mark-ok">✅ 我寫對了</button>
+                <button class="btn btn-danger btn-sm" id="s1-mark-wrong">❌ 寫錯了（加難題）</button>
+                <button class="btn btn-star btn-sm" id="s1-star">⭐ 標記難題</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: CLOZE -->
+    <section id="stage-2" class="stage-panel hidden">
+      <div class="filter-bar">
+        <div class="filter-group" id="s2-filters">
+          <button class="filter-btn active" data-filter="L5">第五課：流行與復古風 (7題)</button>
+          <button class="filter-btn" data-filter="L6">第六課：地產地消 (7題)</button>
+          <button class="filter-btn" data-filter="L7">第七課：工作態度 (7題)</button>
+          <button class="filter-btn" data-filter="L8">第八課：林投樹下的身影 (7題)</button>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-primary btn-sm" id="s2-check-all">✅ 檢查本課全部答案</button>
+          <button class="btn btn-sm" id="s2-clear-all">🔄 重寫本課</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700; margin-bottom:8px;">
+          詞庫（先點選題目或短文中的空格，再點下方詞語填入；每篇皆有 2 個干擾詞）：
+        </div>
+        <div class="word-bank" id="s2-word-bank"></div>
+        <div id="s2-passage-preview" class="cloze-passage-box"></div>
+        <div id="s2-questions"></div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: GRAMMAR -->
+    <section id="stage-3" class="stage-panel hidden">
+      <div class="filter-bar">
+        <div class="filter-group" id="s3-filters">
+          <button class="filter-btn active" data-filter="all">全部 (26題)</button>
+          <button class="filter-btn" data-filter="L5">第五課 (6題)</button>
+          <button class="filter-btn" data-filter="L6">第六課 (6題)</button>
+          <button class="filter-btn" data-filter="L7">第七課 (6題)</button>
+          <button class="filter-btn" data-filter="L8">第八課 (8題)</button>
+          <button class="filter-btn" data-filter="starred">⭐ 只看難題</button>
+        </div>
+      </div>
+      <div id="s3-container"></div>
+    </section>
+
+    <!-- STAGE 4: READING -->
+    <section id="stage-4" class="stage-panel hidden">
+      <div class="filter-bar">
+        <div class="filter-group" id="s4-filters">
+          <button class="filter-btn active" data-filter="L5">第五課：流行與復古風</button>
+          <button class="filter-btn" data-filter="L6">第六課：地產地消</button>
+          <button class="filter-btn" data-filter="L7">第七課：工作態度與你的未來</button>
+          <button class="filter-btn" data-filter="L8">第八課：林投樹下的身影</button>
+        </div>
+      </div>
+      <div id="s4-container"></div>
+    </section>
+
+    <div class="stage-pager" id="stagePager">
+      <button class="btn" id="pagerPrev">⬅️ 上一階段</button>
+      <span style="font-weight:700; color:var(--text-muted);" id="pagerLabel">第 1 頁 / 共 4 頁</span>
+      <button class="btn btn-primary" id="pagerNext">下一階段 ➡️</button>
+    </div>
+  </main>
+
+  <!-- REVIEW MODAL -->
+  <div class="modal-backdrop" id="reviewModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 style="margin:0; font-size:1.15rem;">⭐ 課堂難題 / 錯題講評總覽</h2>
+        <button class="btn btn-sm" id="btnCloseReview">✕ 關閉</button>
+      </div>
+      <div class="modal-body" id="reviewModalBody"></div>
+    </div>
+  </div>
+
+<script>
+// ==================== DATA ====================
+const HANZI_WORDS = [
+  // L5 (15 words)
+  { id:"h1", lesson:"L5", word:"復古風", pinyin:"fùgǔfēng", hint:"融合過去風格的新產品，形成了一股＿＿＿。" },
+  { id:"h2", lesson:"L5", word:"追求", pinyin:"zhuīqiú", hint:"人們本來就喜歡＿＿新事物和變化。" },
+  { id:"h3", lesson:"L5", word:"趨勢", pinyin:"qūshì", hint:"「跟上流行」成為了一種＿＿。" },
+  { id:"h4", lesson:"L5", word:"時間性", pinyin:"shíjiānxìng", hint:"流行的服裝通常有＿＿＿，很快就會過時。" },
+  { id:"h5", lesson:"L5", word:"曾經", pinyin:"céngjīng", hint:"當新產品出現，＿＿非常流行的款式就落伍了。" },
+  { id:"h6", lesson:"L5", word:"獨特", pinyin:"dútè", hint:"只有經典、＿＿的事物，才能永遠保存下來。" },
+  { id:"h7", lesson:"L5", word:"世代", pinyin:"shìdài", hint:"回到上個＿＿流行的現象就是「復古」。" },
+  { id:"h8", lesson:"L5", word:"經典", pinyin:"jīngdiǎn", hint:"復古是使用過去＿＿的風格重新設計出新產品。" },
+  { id:"h9", lesson:"L5", word:"融合", pinyin:"rónghé", hint:"＿＿了過去風格與現代創意的新設計非常受歡迎。" },
+  { id:"h10", lesson:"L5", word:"創意", pinyin:"chuàngyì", hint:"這件復古外套不但有懷舊感，也很有＿＿。" },
+  { id:"h11", lesson:"L5", word:"懷念", pinyin:"huáiniàn", hint:"目前復古風＿＿的風格往往是經典設計。" },
+  { id:"h12", lesson:"L5", word:"風潮", pinyin:"fēngcháo", hint:"這幾年時尚界吹起了一陣復古＿＿。" },
+  { id:"h13", lesson:"L5", word:"保存", pinyin:"bǎocún", hint:"真正經典的風格才能永遠＿＿下來。" },
+  { id:"h14", lesson:"L5", word:"永續", pinyin:"yǒngxù", hint:"不盲目追隨流行，也是一種＿＿的觀念。" },
+  { id:"h15", lesson:"L5", word:"風格", pinyin:"fēnggé", hint:"流行終會消退，只有＿＿永存。" },
+
+  // L6 (15 words)
+  { id:"h16", lesson:"L6", word:"全球", pinyin:"quánqiú", hint:"由於＿＿貿易的關係，各地買得到大量進口食物。" },
+  { id:"h17", lesson:"L6", word:"貿易", pinyin:"màoyì", hint:"現代交通便利加上全球＿＿，讓食物跨國流通。" },
+  { id:"h18", lesson:"L6", word:"當季", pinyin:"dāngjì", hint:"很多人已經分不清楚什麼是＿＿當地的蔬果了。" },
+  { id:"h19", lesson:"L6", word:"運送", pinyin:"yùnsòng", hint:"進口水果經過長途＿＿，會製造許多汙染。" },
+  { id:"h20", lesson:"L6", word:"浪費", pinyin:"làngfèi", hint:"長途運送食物會＿＿大量能源與資源。" },
+  { id:"h21", lesson:"L6", word:"製造", pinyin:"zhìzào", hint:"飛機和船隻運送食材會＿＿二氧化碳。" },
+  { id:"h22", lesson:"L6", word:"成本", pinyin:"chéngběn", hint:"台灣小農很難跟生產＿＿低的外國蔬果競爭。" },
+  { id:"h23", lesson:"L6", word:"競爭", pinyin:"jìngzhēng", hint:"本地農產品面對進口商品的強力＿＿。" },
+  { id:"h24", lesson:"L6", word:"面臨", pinyin:"miànlín", hint:"台灣小農目前＿＿嚴重的生存問題。" },
+  { id:"h25", lesson:"L6", word:"概念", pinyin:"gàiniàn", hint:"環保人士提出「地產地消」的＿＿。" },
+  { id:"h26", lesson:"L6", word:"里程", pinyin:"lǐchéng", hint:"減少食物＿＿可以降低對環境的傷害。" },
+  { id:"h27", lesson:"L6", word:"衝擊", pinyin:"chōngjí", hint:"地產地消能解決全球化貿易帶來的＿＿。" },
+  { id:"h28", lesson:"L6", word:"透明", pinyin:"tòumíng", hint:"食物從產地到餐桌的過程越＿＿，消費者越安心。" },
+  { id:"h29", lesson:"L6", word:"過程", pinyin:"guòchéng", hint:"在運送＿＿中保存食物也需要用到能源。" },
+  { id:"h30", lesson:"L6", word:"長途", pinyin:"chángtú", hint:"＿＿運送不僅耗費能源，也會影響食材新鮮度。" },
+
+  // L7 (15 words)
+  { id:"h31", lesson:"L7", word:"富豪", pinyin:"fùháo", hint:"提到洛克菲勒，多數人會想到「億萬＿＿」。" },
+  { id:"h32", lesson:"L7", word:"道德", pinyin:"dàodé", hint:"他在信中對兒子提出學習、＿＿和事業等意見。" },
+  { id:"h33", lesson:"L7", word:"經營", pinyin:"jīngyíng", hint:"從他的書中可以看出他的＿＿觀念與人生智慧。" },
+  { id:"h34", lesson:"L7", word:"樂趣", pinyin:"lèqù", hint:"如果你把工作當作一種＿＿，人生就是天堂。" },
+  { id:"h35", lesson:"L7", word:"義務", pinyin:"yìwù", hint:"如果你把工作當作一種＿＿，人生就是地獄。" },
+  { id:"h36", lesson:"L7", word:"主觀", pinyin:"zhǔguān", hint:"這段話雖然有些＿＿，卻十分有道理。" },
+  { id:"h37", lesson:"L7", word:"目的", pinyin:"mùdì", hint:"很多人認為工作最大的＿＿就是賺錢。" },
+  { id:"h38", lesson:"L7", word:"累積", pinyin:"lěijī", hint:"只要努力工作，就可以＿＿財富。" },
+  { id:"h39", lesson:"L7", word:"財富", pinyin:"cáifù", hint:"對他而言，＿＿並不是工作最重要的目標。" },
+  { id:"h40", lesson:"L7", word:"成就", pinyin:"chéngjiù", hint:"工作是＿＿偉大事業的基礎。" },
+  { id:"h41", lesson:"L7", word:"基礎", pinyin:"jīchǔ", hint:"他認為把工作做好是事業成功的＿＿。" },
+  { id:"h42", lesson:"L7", word:"保持", pinyin:"bǎochí", hint:"我們應該對工作＿＿熱情，盡力表現自己。" },
+  { id:"h43", lesson:"L7", word:"職場", pinyin:"zhíchǎng", hint:"把＿＿當作發揮能力的舞台。" },
+  { id:"h44", lesson:"L7", word:"貢獻", pinyin:"gòngxiàn", hint:"相信這份工作對社會有＿＿，能帶來成就感。" },
+  { id:"h45", lesson:"L7", word:"意義", pinyin:"yìyì", hint:"在工作中發現生活的＿＿，就會過得很快樂。" },
+
+  // L8 (15 words)
+  { id:"h46", lesson:"L8", word:"積蓄", pinyin:"jīxù", hint:"昭娘為了改善孩子的生活，把＿＿交給周亞思。" },
+  { id:"h47", lesson:"L8", word:"信任", pinyin:"xìnrèn", hint:"周亞思常來幫忙，慢慢得到了她的＿＿。" },
+  { id:"h48", lesson:"L8", word:"承諾", pinyin:"chéngnuò", hint:"他向昭娘＿＿，賺了錢就會回來照顧一家人。" },
+  { id:"h49", lesson:"L8", word:"生意", pinyin:"shēngyì", hint:"周亞思說他要去外地做＿＿，卻從此一去不回。" },
+  { id:"h50", lesson:"L8", word:"等待", pinyin:"děngdài", hint:"昭娘每天在家＿＿他的消息，卻始終沒有下文。" },
+  { id:"h51", lesson:"L8", word:"消息", pinyin:"xiāoxí", hint:"周亞思離開後，她一直收不到任何＿＿。" },
+  { id:"h52", lesson:"L8", word:"維持", pinyin:"wéichí", hint:"錢花光以後，一家人難以＿＿生活。" },
+  { id:"h53", lesson:"L8", word:"困境", pinyin:"kùnjìng", hint:"失去積蓄後，昭娘和孩子陷入了＿＿。" },
+  { id:"h54", lesson:"L8", word:"傳說", pinyin:"chuánshuō", hint:"「林投姐」是台灣流傳已久的民間＿＿。" },
+  { id:"h55", lesson:"L8", word:"鬼魂", pinyin:"guǐhún", hint:"人們說夜裡林投樹下常出現她的＿＿。" },
+  { id:"h56", lesson:"L8", word:"攤販", pinyin:"tānfàn", hint:"夜裡賣粽子的＿＿收了她的錢，白天才發現不對勁。" },
+  { id:"h57", lesson:"L8", word:"察覺", pinyin:"chájué", hint:"到了白天，攤販才＿＿收到的錢竟然是紙錢。" },
+  { id:"h58", lesson:"L8", word:"報復", pinyin:"bàofù", hint:"在這個改寫版本裡，周亞思最後受到了＿＿。" },
+  { id:"h59", lesson:"L8", word:"無辜", pinyin:"wúgū", hint:"有人認為，就算一個人受了傷，也不能傷害＿＿的人。" },
+  { id:"h60", lesson:"L8", word:"責任", pinyin:"zérèn", hint:"我們可以討論周亞思應該負起什麼樣的＿＿。" }
+];
+
+const CLOZE_SETS = {
+  L5: {
+    title: "第五課：流行與復古風",
+    bank: ["創意", "經典", "永續", "趨勢", "追求", "時間性", "融合", "懷念", "世代"],
+    segments: [
+      "現代年輕人很喜歡", "（1）", "新鮮的事物，每個季節一到，街上的服裝店就會推出新的設計，形成一波又一波的流行", "（2）", "。不過，一般的流行往往具有很強的", "（3）", "，只要過了一兩季，原本熱門的款式就很容易顯得過時。因此，近年來設計界開始興起「復古風」。復古並不是直接把舊衣服拿出來穿，而是把過去的風格與現代的技術", "（4）", "在一起，重新設計出既有懷舊感又有", "（5）", "的作品。正如香奈兒所說：「流行終會消退，只有風格永存。」真正", "（6）", "的設計不會被時間淘汰。如果我們不再盲目買新衣服，而是找出適合自己的風格，不僅能展現個人特色，也是一種更環保、更", "（7）", "的生活態度。"
+    ],
+    items: [
+      { id:"c5_1", num:1, before:"現代年輕人很喜歡", after:"新鮮的事物，每個季節一到就推出新設計。", answer:"追求", explain:"「追求＋新鮮的事物」為課文標準動詞搭配。" },
+      { id:"c5_2", num:2, before:"每個季節都形成一波又一波的流行", after:"。", answer:"趨勢", explain:"「流行趨勢」表示潮流走向。" },
+      { id:"c5_3", num:3, before:"一般的流行往往具有很強的", after:"，過了一兩季就容易過時。", answer:"時間性", explain:"課文重點：流行的服裝有時間性，很容易落伍。" },
+      { id:"c5_4", num:4, before:"把過去的風格與現代的技術", after:"在一起，重新設計出新作品。", answer:"融合", explain:"「把 A 與 B 融合在一起」表示結合不同元素。" },
+      { id:"c5_5", num:5, before:"重新設計出既有懷舊感又有", after:"的作品。", answer:"創意", explain:"課文重點：融合過去風格的新產品，不但有創意，也有懷念之情。" },
+      { id:"c5_6", num:6, before:"真正", after:"的設計不會被時間淘汰。", answer:"經典", explain:"香奈兒名言核心：只有經典、獨特的事物才能永存。" },
+      { id:"c5_7", num:7, before:"找出適合自己的風格，也是一種更環保、更", after:"的生活態度。", answer:"永續", explain:"課文結尾：不盲目追隨流行，也是一種永續的觀念。" }
+    ]
+  },
+  L6: {
+    title: "第六課：地產地消",
+    bank: ["衝擊", "里程", "製造", "成本", "透明", "全球", "長途", "貿易", "當季"],
+    segments: [
+      "現在走進超市，貨架上擺滿了來自", "（1）", "各地的水果與蔬菜，讓消費者一年四季都買得到不同國家的食材。然而，這些進口食物經過", "（2）", "運送，不僅在過程中浪費了大量能源，還會", "（3）", "許多二氧化碳，對環境造成負擔。同時，因為部分外國農產品的生產", "（4）", "較低、價格便宜，也對當地小農的收入產生很大的", "（5）", "。為了解決這些問題，台灣近年積極推廣「地產地消」的概念。選擇當地生產、當地消費的農產品，除了能減少食物", "（6）", "、降低環境汙染之外，食物的生產過程也更加", "（7）", "，讓消費者吃得更安心、更健康。"
+    ],
+    items: [
+      { id:"c6_1", num:1, before:"貨架上擺滿了來自", after:"各地的水果與蔬菜。", answer:"全球", explain:"「來自全球各地」呼應課文的全球貿易背景。" },
+      { id:"c6_2", num:2, before:"這些進口食物經過", after:"運送，浪費大量能源。", answer:"長途", explain:"「長途運送」是課文核心搭配詞。" },
+      { id:"c6_3", num:3, before:"不僅浪費能源，還會", after:"許多二氧化碳。", answer:"製造", explain:"「製造＋二氧化碳／汙染」。" },
+      { id:"c6_4", num:4, before:"部分外國農產品的生產", after:"較低、價格便宜。", answer:"成本", explain:"課文重點：台灣小農難以與生產成本低的進口蔬果競爭。" },
+      { id:"c6_5", num:5, before:"也對當地小農的收入產生很大的", after:"。", answer:"衝擊", explain:"「對……產生衝擊」說明全球貿易帶來的影響。" },
+      { id:"c6_6", num:6, before:"選擇當地農產品，除了能減少食物", after:"、降低環境汙染之外……", answer:"里程", explain:"「食物里程」是英國引進的核心環保概念。" },
+      { id:"c6_7", num:7, before:"食物的生產過程也更加", after:"，讓消費者吃得更安心。", answer:"透明", explain:"課文重點：從產地到餐桌的路程越透明，消費者就吃得越安心。" }
+    ]
+  },
+  L7: {
+    title: "第七課：工作態度與你的未來",
+    bank: ["義務", "樂趣", "成就", "意義", "累積", "目的", "職場", "富豪", "主觀"],
+    segments: [
+      "許多大學生即將踏入", "（1）", "時，最常思考的問題就是：「我該選擇一份什麼樣的工作？」一般人往往覺得工作的唯一", "（2）", "就是賺錢，甚至希望找到「錢多、事少、離家近」的職缺。不過，洛克菲勒在寫給兒子的信中指出，工作不只是為了", "（3）", "財富。如果一個人能從工作中找到", "（4）", "，每天的生活就會像在天堂一樣充滿熱情；相反地，如果只把工作看成不得不完成的", "（5）", "，每一天都會像在地獄一樣痛苦。對洛克菲勒來說，工作的真正價值在於提供我們", "（6）", "事業的基礎與實現自我的機會。只要保持積極的工作態度，我們就能在努力的過程中發現生活的", "（7）", "。"
+    ],
+    items: [
+      { id:"c7_1", num:1, before:"許多大學生即將踏入", after:"時，常思考該選什麼工作。", answer:"職場", explain:"「踏入職場」為常見固定搭配。" },
+      { id:"c7_2", num:2, before:"一般人往往覺得工作的唯一", after:"就是賺錢。", answer:"目的", explain:"課文重點：很多人認為工作最大的目的是賺錢。" },
+      { id:"c7_3", num:3, before:"洛克菲勒指出，工作不只是為了", after:"財富。", answer:"累積", explain:"「累積財富」是本課核心搭配。" },
+      { id:"c7_4", num:4, before:"如果一個人能從工作中找到", after:"，生活就會像天堂。", answer:"樂趣", explain:"對應名言：把工作當作一種樂趣，人生就是天堂。" },
+      { id:"c7_5", num:5, before:"如果只把工作看成不得不完成的", after:"，每天都會像地獄。", answer:"義務", explain:"對應名言：把工作當作一種義務，人生就是地獄。" },
+      { id:"c7_6", num:6, before:"工作的真正價值在於提供我們", after:"事業的基礎。", answer:"成就", explain:"本課「成就」作動詞使用：「成就＋事業」。" },
+      { id:"c7_7", num:7, before:"我們就能在努力的過程中發現生活的", after:"。", answer:"意義", explain:"課文結尾：在工作中發現生活的意義。" }
+    ]
+  },
+  L8: {
+    title: "第八課：林投樹下的身影",
+    bank: ["攤販", "積蓄", "無辜", "承諾", "信任", "困境", "責任", "消息", "流傳"],
+    segments: [
+      "昭娘獨自照顧兩個孩子，存下一筆", "（1）", "。周亞思常來幫忙，慢慢得到她的", "（2）", "。他", "（3）", "，等生意賺了錢就會回來照顧一家人。昭娘為了改善孩子的生活，就把錢交給他。可是，周亞思離開以後，她一直收不到他的", "（4）", "，錢也快花光，一家人陷入", "（5）", "。後來，在買粽子的傳說中，那位賣粽子的", "（6）", "到了白天才察覺，女子付的竟然是紙錢。在本課的復仇版本裡，周亞思最後受到報復。今天讀這個故事，我們可以討論：一個人傷害別人後，應該怎麼負起", "（7）", "？"
+    ],
+    items: [
+      { id:"c8_1", num:1, before:"昭娘獨自照顧兩個孩子，存下一筆", after:"。", answer:"積蓄", explain:"搭配詞：「一筆積蓄」。" },
+      { id:"c8_2", num:2, before:"周亞思常來幫忙，慢慢得到她的", after:"。", answer:"信任", explain:"搭配詞：「得到信任」。" },
+      { id:"c8_3", num:3, before:"他", after:"，等生意賺了錢就會回來照顧一家人。", answer:"承諾", explain:"周亞思口頭承諾賺錢後回來照顧一家人。" },
+      { id:"c8_4", num:4, before:"周亞思離開以後，她一直收不到他的", after:"。", answer:"消息", explain:"搭配詞：「收到消息」。" },
+      { id:"c8_5", num:5, before:"錢也快花光，一家人陷入", after:"。", answer:"困境", explain:"搭配詞：「陷入困境」。" },
+      { id:"c8_6", num:6, before:"那位賣粽子的", after:"到了白天才察覺，女子付的竟然是紙錢。", answer:"攤販", explain:"「賣粽子的攤販」為第三段核心情節。" },
+      { id:"c8_7", num:7, before:"一個人傷害別人後，應該怎麼負起", after:"？", answer:"責任", explain:"搭配詞：「負起責任」，對應第四段現代讀者討論。" }
+    ]
+  }
+};
+
+const GRAMMAR_GROUPS = [
+  // L5 (6題)
+  {
+    id:"g5_1", lesson:"L5", pattern:"往往",
+    note:"結構：主語 + 往往 + 動詞／形容詞（表示根據經驗，多數情況下會如此）",
+    questions:[
+      { id:"gq5_1", q:"1. 根據課文，目前復古風懷念的風格通常有什麼特點？", ans:"目前復古風懷念的風格，<span class='hl'>往往</span>就是那些流行過、而且因為經典而被保存下來的設計。", tip:"「往往」放在主語後面、謂語前面，說明普遍規律。" },
+      { id:"gq5_2", q:"2. 你認為年輕人一直追隨每季的新流行，往往會遇到什麼問題？", ans:"年輕人一直追隨新流行，<span class='hl'>往往</span>會花很多錢，而且衣櫃裡容易堆滿過時的衣服。", tip:"用「往往」說明常見的結果。" }
+    ]
+  },
+  {
+    id:"g5_2", lesson:"L5", pattern:"拿……來說",
+    note:"結構：拿 + 例子 + 來說，……（用來舉出具體的例子說明前面的觀點）",
+    questions:[
+      { id:"gq5_3", q:"1. 課文中怎麼用服裝的變化來舉例說明「流行」？", ans:"<span class='hl'>拿</span>服裝<span class='hl'>來說</span>，每個季節都會出現新的設計，每一個新款式都帶著跟前一季不同的特色。", tip:"「拿＋名詞＋來說」常放在句首舉例。" },
+      { id:"gq5_4", q:"2. 請你從日常生活中舉一個例子，說明你心目中的「經典」與「流行」有什麼不同。", ans:"<span class='hl'>拿</span>音樂<span class='hl'>來說</span>，流行歌過了幾個月大家就不唱了，但經典老歌幾十年後還是有人喜歡聽。", tip:"先用「拿……來說」引出領域（如音樂、手機、咖啡廳），再比較兩者。" }
+    ]
+  },
+  {
+    id:"g5_3", lesson:"L5", pattern:"就算……，也……",
+    note:"結構：就算 + 假設讓步條件，主語 + 也 + 結果（表示在極端假設下結果不變）",
+    questions:[
+      { id:"gq5_5", q:"1. 為什麼有些經典的服裝設計不會從人們眼中消失？", ans:"某些帶著獨特設計與社會文化的產品，<span class='hl'>就算</span>經過一段長時間，<span class='hl'>也</span>能再一次受到大眾注意。", tip:"前後兩個分句分別用「就算」和「也」連接。" },
+      { id:"gq5_6", q:"2. 如果你很喜歡一種現在已經不流行的風格（例如復古衣服或老歌），你還會繼續穿或聽嗎？為什麼？", ans:"我會繼續穿，<span class='hl'>就算</span>那種風格現在不流行了，只要適合自己，我<span class='hl'>也</span>願意穿出門，因為這代表我的個人特色。", tip:"確認句子包含「就算……，也……」並說出理由。" }
+    ]
+  },
+
+  // L6 (6題)
+  {
+    id:"g6_1", lesson:"L6", pattern:"由於……的關係",
+    note:"結構：由於 + 名詞性原因 + 的關係，結果……（較正式地說明原因）",
+    questions:[
+      { id:"gq6_1", q:"1. 為什麼現代人越來越分不清楚什麼是當季、當地的蔬果？", ans:"<span class='hl'>由於</span>現代交通便利和全球貿易<span class='hl'>的關係</span>，大量的食物進口，讓人們一年四季都買得到各國蔬果。", tip:"「由於」後面通常接名詞短語或主謂短語，結尾加上「的關係」。" },
+      { id:"gq6_2", q:"2. 為什麼這幾年越來越多人開始注意「食物里程」和環保問題？", ans:"<span class='hl'>由於</span>長途運送製造大量二氧化碳<span class='hl'>的關係</span>，許多有環保觀念的人開始支持當地生產的食物。", tip:"把原因放進「由於……的關係」。" }
+    ]
+  },
+  {
+    id:"g6_2", lesson:"L6", pattern:"不論……，都……",
+    note:"結構：不論 + A 還是 B／疑問詞，主語 + 都……（表示在各種條件下結果都一樣）",
+    questions:[
+      { id:"gq6_3", q:"1. 在台灣的大賣場或超市裡，人們買得到哪些國家的水果？", ans:"在台灣的超市裡，<span class='hl'>不論</span>是日本的哈密瓜、葡萄，還是美國的櫻桃、藍莓，<span class='hl'>都</span>可以買得到。", tip:"「不論（是）A 還是 B，都……」列舉多個項目。" },
+      { id:"gq6_4", q:"2. 去超市買水果時，你會怎麼在「進口水果」和「當地水果」之間做選擇？", ans:"我現在去買水果時，<span class='hl'>不論</span>進口水果看起來多漂亮，我<span class='hl'>都</span>會優先選擇當季、當地的產品，以減少環境負擔。", tip:"可搭配「不論……多……，都……」或「不論 A 還是 B，都……」。" }
+    ]
+  },
+  {
+    id:"g6_3", lesson:"L6", pattern:"此外",
+    note:"結構：先說明一個要點。此外，……（用來補充另一個並列的理由或事實）",
+    questions:[
+      { id:"gq6_5", q:"1. 食物長途運送除了浪費資源、製造汙染之外，台灣小農還面臨什麼問題？", ans:"進口水果長途運送會對環境造成很大的影響。<span class='hl'>此外</span>，台灣土地面積小、出產量少，小農很難跟生產成本低的外國蔬果競爭。", tip:"先講第一個原因，再用「此外，……」補充第二個層面的問題。" },
+      { id:"gq6_6", q:"2. 為什麼越來越多人支持「地產地消」？請用「此外」說出兩個好處。", ans:"選擇地產地消可以減少食物里程、保護環境。<span class='hl'>此外</span>，當地食物更新鮮安全，還能直接支持台灣小農。", tip:"「此外」後面加上逗號再接補充內容。" }
+    ]
+  },
+
+  // L7 (6題)
+  {
+    id:"g7_1", lesson:"L7", pattern:"……占（……的）X分之Y",
+    note:"結構：部分 + 占（整體的）+ 分母 + 分之 + 分子（說明比例關係）",
+    questions:[
+      { id:"gq7_1", q:"1. 根據課文，進入社會以後，工作時間大概占每天的多少？", ans:"從學校畢業進入社會之後，工作時間差不多<span class='hl'>占</span>了每天<span class='hl'>的</span>三分之一。", tip:"注意中文分數順序：先「分母」，再「之」，最後「分子」（例如：8÷24 = 三分之一）。" },
+      { id:"gq7_2", q:"2. 一天有 24 小時，你每天上課、複習中文或睡覺大約占一天的幾分之幾？", ans:"我每天睡覺大約 8 小時，差不多<span class='hl'>占</span>了一天<span class='hl'>的</span>三分之一；學習中文大約 6 小時，<span class='hl'>占</span>了四分之一。", tip:"先確認「部分」與「整體」，再算對比例。" }
+    ]
+  },
+  {
+    id:"g7_2", lesson:"L7", pattern:"只不過……而已",
+    note:"結構：主語 + 只不過（是）……而已（表示「僅僅是這樣」，有輕描淡寫或反駁的語氣）",
+    questions:[
+      { id:"gq7_3", q:"1. 在洛克菲勒看來，工作的「收入」是什麼？", ans:"在洛克菲勒看來，收入<span class='hl'>只不過</span>是工作的副產品<span class='hl'>而已</span>，並不是工作最重要的目的。", tip:"「只不過」常與句尾的「而已」搭配使用。" },
+      { id:"gq7_4", q:"2. 如果有人覺得「賺大錢」就是人生的全部，你會怎麼用洛克菲勒的觀點回應他？", ans:"我會告訴他，金錢<span class='hl'>只不過</span>是努力工作後的副產品<span class='hl'>而已</span>，實現自我和對社會有貢獻才更重要。", tip:"用「只不過……而已」降低對方的絕對看法。" }
+    ]
+  },
+  {
+    id:"g7_3", lesson:"L7", pattern:"把……當作……",
+    note:"結構：主語 + 把 + A + 當作 + B（將 A 視為、看成 B）",
+    questions:[
+      { id:"gq7_5", q:"1. 洛克菲勒在信裡怎麼對兒子形容「工作態度」對人生的影響？", ans:"他說：「如果你<span class='hl'>把</span>工作<span class='hl'>當作</span>一種樂趣，人生就是天堂；如果你<span class='hl'>把</span>工作<span class='hl'>當作</span>一種義務，人生就是地獄。」", tip:"比較「當作樂趣」與「當作義務」的對比。" },
+      { id:"gq7_6", q:"2. 面對忙碌的工作或學業，我們應該抱持什麼心態才能保持熱情？", ans:"我們應該<span class='hl'>把</span>職場（或教室）<span class='hl'>當作</span>發揮能力的舞台，並且<span class='hl'>把</span>遇到的困難<span class='hl'>當作</span>學習的機會。", tip:"「把 A 當作 B」＋具體名詞或名詞短語。" }
+    ]
+  },
+
+  // L8 (8題)
+  {
+    id:"g8_1", lesson:"L8", pattern:"為了……，就……",
+    note:"結構：為了 + 目的，主語 + 就 + 行動（說明為了某個目標而立刻或決定採取某行動）",
+    questions:[
+      { id:"gq8_1", q:"1. 在〈林投樹下的身影〉第一段中，昭娘為什麼要把辛苦存下的積蓄交給周亞思？", ans:"昭娘<span class='hl'>為了</span>讓兩個孩子過更好的生活，<span class='hl'>就</span>把積蓄交給周亞思去外地做生意。", tip:"前半句點出「目的」，後半句用「就」接行動。" },
+      { id:"gq8_2", q:"2. 如果朋友邀你一起合夥做生意，為了避免日後發生糾紛，你會先做什麼？", ans:"我<span class='hl'>為了</span>保護雙方的權益，<span class='hl'>就</span>會先簽好清楚的合約，再決定要不要出錢。", tip:"說明目的與實際行動。" }
+    ]
+  },
+  {
+    id:"g8_2", lesson:"L8", pattern:"……，才……",
+    note:"結構：時間／條件，主語 + 才 + 結果（表示經過一段時間或某個過程後終於發現／達成）",
+    questions:[
+      { id:"gq8_3", q:"1. 昭娘是一開始就知道自己被騙了嗎？她是怎麼發現的？", ans:"不是，昭娘等了很久，一直收不到周亞思的消息，<span class='hl'>才</span>發現自己被騙了。", tip:"「等了很久，才……」強調時間經過後的結果。" },
+      { id:"gq8_4", q:"2. 賣粽子的攤販是什麼時候發現女子付的錢不對勁的？", ans:"攤販是在隔天早上天亮之後，<span class='hl'>才</span>察覺昨晚收到的錢竟然是祭拜用的紙錢。", tip:"對照故事第三段的時間轉折（夜裡→白天）。" }
+    ]
+  },
+  {
+    id:"g8_3", lesson:"L8", pattern:"竟然",
+    note:"結構：主語 + 竟然 + ……（表示出乎意料、完全沒有想到的事情）",
+    questions:[
+      { id:"gq8_5", q:"1. 在故事中，有哪兩件事情讓昭娘或賣粽子的攤販感到非常意外？", ans:"昭娘以為終於有人可以依靠，沒想到這個決定<span class='hl'>竟然</span>成了不幸的開始；而攤販白天才發現，他收到的錢<span class='hl'>竟然</span>是紙錢。", tip:"「竟然」放在主語後、動詞前，表達驚訝與反差。" },
+      { id:"gq8_6", q:"2. 如果小組作業中有人作弊，老師要求全組重做，連無辜的組員也一起受罰，你會覺得哪裡最讓你意外？", ans:"我原以為沒作弊的人不會有事，沒想到老師<span class='hl'>竟然</span>讓無辜的組員也一起重做，這讓我覺得很不公平。", tip:"先寫原本的想法，再用「沒想到……竟然……」帶出反差。" }
+    ]
+  },
+  {
+    id:"g8_4", lesson:"L8", pattern:"就算……，也……（L8 討論應用）",
+    note:"結構：就算 + 讓步條件，也 + 立場／行動（用來表達立場、原則與反思）",
+    questions:[
+      { id:"gq8_7", q:"1. 讀完〈林投樹下的身影〉後，有人對故事中的報復結局有不同的看法，他們怎麼說？", ans:"有人認為，<span class='hl'>就算</span>一個人自己受了很深的傷害，<span class='hl'>也</span>不能因此傷害無辜的人。", tip:"對應第四段讀者討論的核心立場。" },
+      { id:"gq8_8", q:"2. 為了讓林投姐的故事在現代更有意義，如果由你來改編，面對「公平與責任」你會怎麼處理結局？", ans:"在我的改編裡，<span class='hl'>就算</span>周亞思已經賺了錢想逃避，<span class='hl'>也</span>必須出面歸還錢財並公開道歉，為自己的行為負起責任。", tip:"結合「就算……，也……」與「負起責任」。" }
+    ]
+  }
+];
+
+const READING_LESSONS = {
+  L5: {
+    title: "第五課：流行與復古風（課文重點精華）",
+    mindmap: [
+      { title: "1. 流行的本質", desc: "追求新事物與變化；具有時間性，過了一兩季就容易過時，「跟上流行」成趨勢。" },
+      { title: "2. 復古的定義", desc: "不是直接穿二手舊衣物，而是融合過去經典風格與現代技術，重新設計新產品。" },
+      { title: "3. 復古風潮", desc: "兼具創意與懷念情感（如喇叭褲）；不只時裝界、音樂界，連餐廳、咖啡店也追求復古。" },
+      { title: "4. 風格與永續", desc: "香奈兒名言：「流行終會消退，只有風格永存。」不盲目追隨流行，也是一種永續觀念。" }
+    ],
+    passage: `人們本來就喜歡追求新的事物與變化，「跟上流行」已成為許多年輕人的觀念與趨勢。一般來說，流行的服裝具有時間性，當另一個新產品出現，曾經非常流行的款式就落伍了。
+    <br><br>然而，並不是所有流行都會消失，有些帶著獨特設計與社會文化的產品，就算經過一段長時間，也能再一次受到大眾注意，這就是「復古」。復古並不是直接拿出二手的舊衣物來穿，而是使用過去經典的風格，融合現代創意重新設計出新的產品，形成一股兼具懷念之情與創意的復古風潮。這股風潮不只出現在時裝界、音樂界，甚至餐廳、咖啡店也開始追求復古風格。
+    <br><br>時裝界代表人物香奈兒女士說過：「流行終會消退，只有風格永存。」這句話表示只有經典、獨特的事物，才能永遠保存下來。尋找適合自己的風格，不盲目追隨流行，也是一種永續的觀念。`,
+    questions: [
+      { id:"rq5_1", q:"1. 一般來說，流行的服裝有什麼特點？為什麼容易落伍？", ans:"流行的服裝具有「時間性」，當新的產品和款式出現時，曾經流行的就很快過時、消失在人們眼中。", note:"對應心智圖「流行的本質」。" },
+      { id:"rq5_2", q:"2. 課文如何定義「復古」？它跟「穿二手舊衣物」有什麼不同？", ans:"復古不是直接使用二手舊衣物，而是使用過去經典的風格，融合現代技術與創意，重新設計出新的產品。", note:"對應心智圖「復古的定義」。" },
+      { id:"rq5_3", q:"3. 復古風潮出現在哪些領域？有哪些例子？", ans:"不只出現在時裝界（如 1970 年代的喇叭褲）、音樂界，甚至連餐廳、咖啡店也開始追求復古風格。", note:"對應心智圖「復古風潮」。" },
+      { id:"rq5_4", q:"4. 香奈兒說「流行終會消退，只有風格永存」，這句話和「永續」有什麼關係？", ans:"這表示只有經典、獨特的事物才能永遠保存下來；不盲目追隨短暫的流行，找出適合自己的風格，減少浪費，就是一種永續的觀念。", note:"對應心智圖「風格與永續」。" }
+    ]
+  },
+  L6: {
+    title: "第六課：地產地消（課文重點精華）",
+    mindmap: [
+      { title: "1. 進口食物的問題", desc: "全球貿易使人們分不清當季當地蔬果；長途運送浪費能源、製造二氧化碳；外國低成本蔬果衝擊台灣小農。" },
+      { title: "2. 地產地消的概念", desc: "結合英國「食物里程」與「社區型農業」，在當地生產、當地銷售、當地消費；台灣面積小，一天內可運達。" },
+      { title: "3. 三大好處", desc: "消費者（來源透明、新鮮安心）、環境（減少食物里程與二氧化碳）、經濟（支持當地農業、解決貿易衝擊）。" }
+    ],
+    passage: `由於現代交通便利和全球貿易的關係，大量食物進口，現代人已經分不清楚什麼是當季、當地的蔬果了。這些進口水果雖然滿足了人們的口腹之欲，但經過長途運送，不僅浪費資源、在保存過程中消耗能源並製造二氧化碳，對環境造成很大影響；此外，台灣土地面積小、出產量少，小農也難以與生產成本低的外國進口蔬果競爭。
+    <br><br>因此，關心環保與台灣農業的人提出了「地產地消」的概念，結合英國的「食物里程」和「社區型農業」，主張在當地生產、當地銷售、當地消費。台灣面積小，各地農產品在一天內都能運送到，因此台灣本地生產的蔬果都算「地產地消」的範圍。
+    <br><br>食物從產地到餐桌的路程越透明，消費者就吃得越安心。吃當地的食物不但新鮮安全，也能減少食物里程與溫室效應，更能支持當地農業，幫助台灣面對全球化貿易的衝擊。`,
+    questions: [
+      { id:"rq6_1", q:"1. 購買外國進口蔬果會對環境帶來哪些代價？", ans:"進口蔬果經過長途運送，在運送和保存過程中會浪費能源、產生二氧化碳，造成溫室效應與環境汙染。", note:"對應心智圖「進口食物的問題」。" },
+      { id:"rq6_2", q:"2. 台灣小農在全球化貿易下面臨什麼困境？", ans:"台灣土地面積小、出產量少，很難與生產成本低的外國進口蔬果競爭。", note:"對應心智圖「進口食物的問題」。" },
+      { id:"rq6_3", q:"3. 什麼是「地產地消」？為什麼台灣很適合推行？", ans:"「地產地消」結合了「食物里程」與「社區型農業」，在當地生產、銷售、消費。因為台灣土地面積小，各地農產品在一天內就能運送到。", note:"對應心智圖「地產地消的概念」。" },
+      { id:"rq6_4", q:"4. 請從「消費者」、「環境」與「經濟」三個角度，說明地產地消的好處。", ans:"(1) 消費者：來源透明，食物新鮮又安心；(2) 環境：減少食物里程與二氧化碳排放；(3) 經濟：支持當地農業，解決全球貿易對台灣小農的衝擊。", note:"對應心智圖「三大好處」。" }
+    ]
+  },
+  L7: {
+    title: "第七課：工作態度與你的未來（課文重點精華）",
+    mindmap: [
+      { title: "1. 洛克菲勒是誰", desc: "石油大王、億萬富豪、成功企業家，也是重視家庭教育的父親（《寫給兒子的三十八封信》）。" },
+      { title: "2. 態度的對比", desc: "工作時間占每天三分之一；把工作當作樂趣→人生是天堂；把工作當作義務→人生是地獄。態度決定價值。" },
+      { title: "3. 工作的目的", desc: "一般人：賺錢（錢多、事少、離家近）。洛克菲勒：收入只是副產品，工作是成就事業的基礎與實現自我的機會。" },
+      { title: "4. 結論與行動", desc: "對工作保持熱情，把職場當作發揮的舞台，相信對社會有貢獻，在工作中發現生活的意義。" }
+    ],
+    passage: `聽到洛克菲勒這個名字，多數人想到的是「石油大王」或「億萬富豪」。實際上，他也是一位重視家庭教育的父親，在《寫給兒子的三十八封信》中分享了他的經營觀念與人生智慧。
+    <br><br>他在信中說：「如果你把工作當作一種樂趣，人生就是天堂；如果你把工作當作一種義務，人生就是地獄。」進入社會後，工作時間差不多占了每天的三分之一，做什麼工作固然重要，但怎麼做工作影響更大，可以說態度決定一個人的價值。
+    <br><br>很多人認為工作最大的目的是賺錢，理想條件是「錢多、事少、離家近」。然而洛克菲勒認為，收入只不過是工作的副產品而已；工作其實是成就偉大事業的基礎，也是實現自我的機會。我們應該對工作保持熱情，把職場當作發揮的舞台，相信這份工作對社會有貢獻，試著愛上工作，在每天的工作中發現生活的意義。`,
+    questions: [
+      { id:"rq7_1", q:"1. 洛克菲勒對「工作態度」與「人生」有什麼著名的比喻？", ans:"他認為「如果你把工作當作一種樂趣，人生就是天堂；如果你把工作當作一種義務，人生就是地獄。」", note:"對應心智圖「態度的對比」。" },
+      { id:"rq7_2", q:"2. 為什麼課文說「怎麼做工作」比「做什麼工作」影響更大？", ans:"因為進入社會後，工作時間占了每天的三分之一，有正確的工作態度才能決定一個人的價值與生活快樂與否。", note:"對應心智圖「工作與生活時間」。" },
+      { id:"rq7_3", q:"3. 一般人理想的工作條件是什麼？洛克菲勒對「收入」又有什麼不同看法？", ans:"一般人追求「錢多、事少、離家近」；但洛克菲勒認為收入只不過是工作的副產品，工作真正的價值是成就偉大事業的基礎與實現自我的機會。", note:"對應心智圖「工作的目的」。" },
+      { id:"rq7_4", q:"4. 根據課文結尾，我們應該如何面對每天的工作？", ans:"應該對工作保持熱情，把職場當作發揮的舞台，盡可能表現自己，並相信自己的工作對社會有貢獻，從中發現生活的意義。", note:"對應心智圖「結論與行動」。" }
+    ]
+  },
+  L8: {
+    title: "第八課：林投樹下的身影（課文重點精華）",
+    mindmap: [
+      { title: "① 信任與承諾", desc: "李昭娘獨自照顧兩個孩子，存下一筆積蓄；因周亞思常幫忙而信任他，為了讓孩子過更好生活，就把錢交給他做生意。" },
+      { title: "② 等待與困境", desc: "周亞思離開後音訊全無，昭娘等了很久才發現被騙；積蓄花光、生活難維持，孩子病死，昭娘走上絕路。" },
+      { title: "③ 樹下的傳說", desc: "人們說夜裡林投樹下出現她的鬼魂；林投姐向攤販買粽子，攤販到了白天才察覺收到的竟然是祭拜用的紙錢。" },
+      { title: "④ 報復與反思（現代討論）", desc: "林投姐在算命先生幫助下渡海向周亞思討回公道；今天讀者可以反思：就算受傷害也不能傷害無辜，以及如何負起責任、獲得支持。" }
+    ],
+    passage: `【第一段：一個讓人相信的承諾】李昭娘獨自照顧兩個孩子，省吃儉用存下一筆積蓄。周亞思常來幫忙、關心孩子，慢慢得到了她的信任。周亞思承諾，等他到外地做生意賺了錢，就會回來照顧一家人。昭娘為了讓孩子過更好的生活，就把積蓄交給了周亞思。
+    <br><br>【第二段：等不到的消息】周亞思帶著錢離開後，昭娘每天等待，卻一直收不到他的消息。她等了很久，才發現自己被騙了。失去積蓄後，家裡的錢快花光，生活難以維持，一家人陷入困境，兩個孩子吃不飽又生病，最後不幸過世。
+    <br><br>【第三段：夜裡買粽子的女子】後來人們說，夜裡林投樹下常出現一位女子的身影，民間流傳著林投姐鬼魂的故事。傳說中，夜裡有位女子向路邊攤販買粽子，攤販收了錢，直到白天才察覺，手中收到的竟然是祭拜用的紙錢。
+    <br><br>【第四段：她想討回什麼？】在流傳的復仇故事裡，林投姐在一位算命先生的幫助下渡海找到周亞思，讓他受到報復。今天我們讀這個民間傳說，可以進一步思考：就算一個人受了很大的傷害，也不能傷害無辜的人；而周亞思對昭娘與孩子應該負起什麼責任？如果昭娘生前能得到周圍人的支持，結局會不會不一樣？`,
+    questions: [
+      { id:"rq8_1", q:"1. 昭娘為什麼會信任周亞思，並把積蓄交給他？", ans:"因為周亞思常來幫忙、關心孩子，讓她覺得有人可以依靠；同時昭娘也希望讓兩個孩子過更好的生活。", note:"對應第一段：信任與承諾。" },
+      { id:"rq8_2", q:"2. 周亞思離開後，昭娘和孩子面臨了什麼困境？", ans:"她一直等不到周亞思的消息，等了很久才發現自己被騙；因為積蓄被騙走、生活難以維持，兩個孩子最後不幸生病死亡。", note:"對應第二段：等待與困境。" },
+      { id:"rq8_3", q:"3. 在「夜裡買粽子的女子」傳說中，攤販到了白天才發現什麼？", ans:"攤販到了白天才察覺，夜裡買粽子的女子付給他的竟然是祭拜用的紙錢。", note:"對應第三段：樹下的傳說。" },
+      { id:"rq8_4", q:"4. 最後一段的「現代讀者討論」提醒我們思考哪些問題？（請區分故事內容與現代討論）", ans:"故事本身是算命先生幫助林投姐渡海找周亞思報復；而現代讀者討論則是思考：就算受傷害也不能傷害無辜的人、周亞思應該負起什麼責任（如歸還錢財、道歉承擔後果），以及生前若有社會支持是否能避免悲劇。", note:"對應第四段：區分古代故事與現代反思。" },
+      { id:"rq8_5", q:"5. 請依故事發生的先後順序排列下列事件：(A) 攤販白天才察覺紙錢 (B) 昭娘把積蓄交給周亞思 (C) 算命先生幫助渡海討公道 (D) 昭娘等不到消息發現被騙 (E) 孩子生病過世", ans:"正確順序為：B → D → E → A → C。", note:"對應 L8 教師參考事件排序題。" }
+    ]
+  }
+};
+
+// ==================== STATE ====================
+const STORAGE_KEY = "contemporary_l5_l8_review_v1";
+let state = {
+  stage: 1,
+  s1Filter: "all",
+  s1Index: 0,
+  s1ShowGhost: false,
+  s1Status: {},     // { h1: "ok" | "wrong" }
+  s2Lesson: "L5",
+  s2Answers: {},    // { c5_1: "追求" }
+  s2Checked: {},    // { L5: true }
+  s3Filter: "all",
+  s3Answers: {},    // { gq5_1: "..." }
+  s3Done: {},       // { gq5_1: true }
+  s4Lesson: "L5",
+  s4Answers: {},    // { rq5_1: "..." }
+  s4Done: {},       // { rq5_1: true }
+  starred: {}       // { id: true }
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state = { ...state, ...JSON.parse(raw) };
+  } catch (e) {}
+}
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+  updateAllStats();
+}
+
+function getLessonLabel(code) {
+  const map = { L5: "第五課", L6: "第六課", L7: "第七課", L8: "第八課" };
+  return map[code] || code;
+}
+
+// ==================== STATS & NAV ====================
+function updateAllStats() {
+  const s1DoneCount = Object.keys(state.s1Status).length;
+  document.getElementById("stat-s1").textContent = `${s1DoneCount} / ${HANZI_WORDS.length}`;
+
+  let s2Correct = 0;
+  let s2Total = 0;
+  Object.entries(CLOZE_SETS).forEach(([lesson, set]) => {
+    s2Total += set.items.length;
+    set.items.forEach(it => {
+      if (state.s2Checked[lesson] && state.s2Answers[it.id] === it.answer) {
+        s2Correct++;
+      }
+    });
+  });
+  document.getElementById("stat-s2").textContent = `${s2Correct} / ${s2Total}`;
+
+  const s3Total = GRAMMAR_GROUPS.reduce((sum, g) => sum + g.questions.length, 0);
+  const s3Count = Object.keys(state.s3Done).filter(k => state.s3Done[k]).length;
+  document.getElementById("stat-s3").textContent = `${s3Count} / ${s3Total}`;
+
+  const s4Total = Object.values(READING_LESSONS).reduce((sum, l) => sum + l.questions.length, 0);
+  const s4Count = Object.keys(state.s4Done).filter(k => state.s4Done[k]).length;
+  document.getElementById("stat-s4").textContent = `${s4Count} / ${s4Total}`;
+
+  const reviewIds = getReviewItemIds();
+  document.getElementById("reviewCount").textContent = reviewIds.length;
+}
+
+function getReviewItemIds() {
+  const set = new Set(Object.keys(state.starred).filter(k => state.starred[k]));
+  Object.entries(state.s1Status).forEach(([k, v]) => { if (v === "wrong") set.add(k); });
+  Object.entries(CLOZE_SETS).forEach(([lesson, data]) => {
+    if (state.s2Checked[lesson]) {
+      data.items.forEach(it => {
+        if (state.s2Answers[it.id] !== it.answer) set.add(it.id);
+      });
+    }
+  });
+  return Array.from(set);
+}
+
+let s1SingleMode = window.innerWidth <= 640;
+let s1ActiveCharIdx = 0;
+let s1StrokeStacks = [];
+
+function goToStage(num, updateHash = true) {
+  const n = Math.min(4, Math.max(1, Number(num) || 1));
+  state.stage = n;
+  document.querySelectorAll(".stage-tab").forEach(t => t.classList.toggle("active", Number(t.dataset.stage) === n));
+  document.querySelectorAll(".stage-panel").forEach(p => p.classList.add("hidden"));
+  document.getElementById(`stage-${n}`).classList.remove("hidden");
+  document.getElementById("pagerLabel").textContent = `第 ${n} 頁 / 共 4 頁`;
+  document.getElementById("pagerPrev").disabled = n === 1;
+  document.getElementById("pagerNext").disabled = n === 4;
+  if (updateHash && location.hash !== `#stage${n}`) {
+    history.replaceState(null, "", `#stage${n}`);
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  saveState();
+}
+
+document.querySelectorAll(".stage-tab").forEach(btn => {
+  btn.addEventListener("click", () => goToStage(btn.dataset.stage));
+});
+document.getElementById("pagerPrev").addEventListener("click", () => goToStage(state.stage - 1));
+document.getElementById("pagerNext").addEventListener("click", () => goToStage(state.stage + 1));
+window.addEventListener("hashchange", () => {
+  const m = location.hash.match(/^#stage([1-4])$/);
+  if (m) goToStage(Number(m[1]), false);
+});
+
+document.getElementById("btnProjector").addEventListener("click", () => {
+  document.body.classList.toggle("projector-mode");
+});
+
+document.getElementById("btnReset").addEventListener("click", () => {
+  if (confirm("確定要清除所有作答紀錄與難題標記嗎？")) {
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+});
+
+// ==================== STAGE 1: HANZI ====================
+function getFilteredHanzi() {
+  if (state.s1Filter === "all") return HANZI_WORDS;
+  if (state.s1Filter === "starred") {
+    const rev = new Set(getReviewItemIds());
+    return HANZI_WORDS.filter(w => rev.has(w.id));
+  }
+  return HANZI_WORDS.filter(w => w.lesson === state.s1Filter);
+}
+
+function renderStage1() {
+  const list = getFilteredHanzi();
+  const listEl = document.getElementById("s1-word-list");
+  listEl.innerHTML = "";
+
+  const mobileSel = document.getElementById("s1-mobile-select");
+  mobileSel.innerHTML = "";
+
+  if (list.length === 0) {
+    listEl.innerHTML = `<div style="color:var(--text-muted); padding:12px;">目前沒有標記的難題。</div>`;
+    const opt = document.createElement("option");
+    opt.textContent = "目前沒有標記的難題";
+    mobileSel.appendChild(opt);
+    return;
+  }
+  if (state.s1Index >= list.length) state.s1Index = 0;
+
+  list.forEach((w, idx) => {
+    const div = document.createElement("div");
+    div.className = "word-item" + (idx === state.s1Index ? " active" : "");
+    const st = state.s1Status[w.id];
+    const star = state.starred[w.id] ? "⭐" : "";
+    const statusIcon = st === "ok" ? "✅" : st === "wrong" ? "❌" : "⬜";
+    div.innerHTML = `
+      <span><span class="lesson-tag ${w.lesson.toLowerCase()}">${w.lesson}</span> ${w.pinyin}</span>
+      <span class="word-item-status">${star} ${statusIcon}</span>
+    `;
+    div.addEventListener("click", () => {
+      state.s1Index = idx;
+      renderStage1();
+    });
+    listEl.appendChild(div);
+
+    const opt = document.createElement("option");
+    opt.value = idx;
+    opt.textContent = `${idx + 1}. ${w.pinyin} (${w.lesson}) ${statusIcon}`;
+    if (idx === state.s1Index) opt.selected = true;
+    mobileSel.appendChild(opt);
+  });
+
+  const cur = list[state.s1Index];
+  s1ActiveCharIdx = 0;
+  const tag = document.getElementById("s1-lesson-tag");
+  tag.textContent = getLessonLabel(cur.lesson);
+  tag.className = "lesson-tag " + cur.lesson.toLowerCase();
+  document.getElementById("s1-counter").textContent = `${state.s1Index + 1} / ${list.length}`;
+  document.getElementById("s1-pinyin").textContent = cur.pinyin;
+  document.getElementById("s1-hint-box").textContent = "語境提示：" + cur.hint;
+  document.getElementById("s1-hint-box").classList.add("hidden");
+  document.getElementById("s1-answer-hanzi").textContent = cur.word;
+  document.getElementById("s1-answer-box").classList.remove("show");
+  document.getElementById("s1-type-input").value = "";
+  document.getElementById("s1-type-result").textContent = "";
+
+  const modeBtn = document.getElementById("s1-toggle-mode");
+  modeBtn.textContent = s1SingleMode ? "🖥️ 全部並列" : "📱 單字大格";
+
+  const starBtn = document.getElementById("s1-star");
+  starBtn.classList.toggle("starred", !!state.starred[cur.id]);
+  starBtn.textContent = state.starred[cur.id] ? "⭐ 已標記難題" : "⭐ 標記難題";
+
+  buildCanvases(cur.word);
+}
+
+function updateCharVisibility(charsLen) {
+  const row = document.getElementById("s1-canvases");
+  const tabs = document.getElementById("s1-char-tabs");
+  row.classList.toggle("single-focus", s1SingleMode);
+  tabs.classList.toggle("hidden", !s1SingleMode || charsLen <= 1);
+  row.querySelectorAll(".char-box").forEach((box, idx) => {
+    box.classList.toggle("hidden", s1SingleMode && idx !== s1ActiveCharIdx);
+  });
+  tabs.querySelectorAll(".char-tab-btn").forEach((btn, idx) => {
+    btn.classList.toggle("active", idx === s1ActiveCharIdx);
+  });
+}
+
+function buildCanvases(word) {
+  const row = document.getElementById("s1-canvases");
+  const tabs = document.getElementById("s1-char-tabs");
+  row.innerHTML = "";
+  tabs.innerHTML = "";
+  const chars = Array.from(word);
+  s1StrokeStacks = chars.map(() => []);
+
+  chars.forEach((ch, idx) => {
+    const tabBtn = document.createElement("button");
+    tabBtn.className = "char-tab-btn" + (idx === s1ActiveCharIdx ? " active" : "");
+    tabBtn.textContent = `第 ${idx + 1} 字`;
+    tabBtn.addEventListener("click", () => {
+      s1ActiveCharIdx = idx;
+      updateCharVisibility(chars.length);
+    });
+    tabs.appendChild(tabBtn);
+
+    const box = document.createElement("div");
+    box.className = "char-box";
+    box.innerHTML = `
+      <svg class="grid-bg" viewBox="0 0 100 100">
+        <line x1="50" y1="0" x2="50" y2="100" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1"/>
+        <line x1="0" y1="50" x2="100" y2="50" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1"/>
+        <line x1="0" y1="0" x2="100" y2="100" stroke="#f1f5f9" stroke-dasharray="3 3" stroke-width="1"/>
+        <line x1="100" y1="0" x2="0" y2="100" stroke="#f1f5f9" stroke-dasharray="3 3" stroke-width="1"/>
+      </svg>
+      <div class="ghost-char ${state.s1ShowGhost ? "" : "hidden"}">${ch}</div>
+      <canvas width="360" height="360"></canvas>
+    `;
+    const canvas = box.querySelector("canvas");
+    const ctx = canvas.getContext("2d");
+    ctx.lineWidth = 10;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "#1e293b";
+
+    let drawing = false;
+    const getPos = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - rect.left) * (canvas.width / rect.width),
+        y: (e.clientY - rect.top) * (canvas.height / rect.height)
+      };
+    };
+    const start = (e) => {
+      e.preventDefault();
+      s1ActiveCharIdx = idx;
+      s1StrokeStacks[idx].push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+      if (s1StrokeStacks[idx].length > 30) s1StrokeStacks[idx].shift();
+      drawing = true;
+      canvas.setPointerCapture(e.pointerId);
+      const p = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+    };
+    const move = (e) => {
+      if (!drawing) return;
+      e.preventDefault();
+      const p = getPos(e);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    };
+    const end = (e) => {
+      if (!drawing) return;
+      drawing = false;
+      try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+    };
+
+    canvas.addEventListener("pointerdown", start);
+    canvas.addEventListener("pointermove", move);
+    canvas.addEventListener("pointerup", end);
+    canvas.addEventListener("pointercancel", end);
+
+    row.appendChild(box);
+  });
+
+  updateCharVisibility(chars.length);
+}
+
+document.querySelectorAll("#s1-filters .filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#s1-filters .filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.s1Filter = btn.dataset.filter;
+    state.s1Index = 0;
+    renderStage1();
+  });
+});
+
+document.getElementById("s1-prev").addEventListener("click", () => {
+  const list = getFilteredHanzi();
+  if (!list.length) return;
+  state.s1Index = (state.s1Index - 1 + list.length) % list.length;
+  renderStage1();
+});
+document.getElementById("s1-next").addEventListener("click", () => {
+  const list = getFilteredHanzi();
+  if (!list.length) return;
+  state.s1Index = (state.s1Index + 1) % list.length;
+  renderStage1();
+});
+document.getElementById("s1-mobile-select").addEventListener("change", (e) => {
+  state.s1Index = Number(e.target.value);
+  renderStage1();
+});
+document.getElementById("s1-toggle-mode").addEventListener("click", () => {
+  s1SingleMode = !s1SingleMode;
+  document.getElementById("s1-toggle-mode").textContent = s1SingleMode ? "🖥️ 全部並列" : "📱 單字大格";
+  const charsLen = document.querySelectorAll("#s1-canvases .char-box").length;
+  updateCharVisibility(charsLen);
+});
+document.getElementById("s1-undo").addEventListener("click", () => {
+  const canvases = document.querySelectorAll("#s1-canvases canvas");
+  const idx = s1SingleMode ? s1ActiveCharIdx : Math.min(s1ActiveCharIdx, canvases.length - 1);
+  const stack = s1StrokeStacks[idx];
+  if (stack && stack.length > 0 && canvases[idx]) {
+    canvases[idx].getContext("2d").putImageData(stack.pop(), 0, 0);
+  }
+});
+document.getElementById("s1-clear").addEventListener("click", () => {
+  const canvases = document.querySelectorAll("#s1-canvases canvas");
+  if (s1SingleMode && canvases[s1ActiveCharIdx]) {
+    const c = canvases[s1ActiveCharIdx];
+    c.getContext("2d").clearRect(0, 0, c.width, c.height);
+    s1StrokeStacks[s1ActiveCharIdx] = [];
+  } else {
+    canvases.forEach((c, i) => {
+      c.getContext("2d").clearRect(0, 0, c.width, c.height);
+      s1StrokeStacks[i] = [];
+    });
+  }
+});
+document.getElementById("s1-toggle-ghost").addEventListener("click", () => {
+  state.s1ShowGhost = !state.s1ShowGhost;
+  document.querySelectorAll("#s1-canvases .ghost-char").forEach(el => {
+    el.classList.toggle("hidden", !state.s1ShowGhost);
+  });
+});
+document.getElementById("s1-toggle-hint").addEventListener("click", () => {
+  document.getElementById("s1-hint-box").classList.toggle("hidden");
+});
+document.getElementById("s1-check").addEventListener("click", () => {
+  document.getElementById("s1-answer-box").classList.add("show");
+});
+document.getElementById("s1-speak").addEventListener("click", () => {
+  const list = getFilteredHanzi();
+  if (!list.length || !("speechSynthesis" in window)) return;
+  const utter = new SpeechSynthesisUtterance(list[state.s1Index].word);
+  utter.lang = "zh-TW";
+  utter.rate = 0.85;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utter);
+});
+document.getElementById("s1-type-check").addEventListener("click", () => {
+  const list = getFilteredHanzi();
+  if (!list.length) return;
+  const cur = list[state.s1Index];
+  const val = document.getElementById("s1-type-input").value.trim();
+  const res = document.getElementById("s1-type-result");
+  if (!val) { res.textContent = "請先輸入漢字"; res.style.color = "var(--text-muted)"; return; }
+  if (val === cur.word) {
+    res.textContent = "✅ 完全正確！";
+    res.style.color = "var(--success)";
+    state.s1Status[cur.id] = "ok";
+    saveState();
+    renderStage1();
+    document.getElementById("s1-answer-box").classList.add("show");
+  } else {
+    res.textContent = `❌ 再試試看（你輸入了：${val}）`;
+    res.style.color = "var(--danger)";
+  }
+});
+document.getElementById("s1-mark-ok").addEventListener("click", () => {
+  const list = getFilteredHanzi();
+  if (!list.length) return;
+  const cur = list[state.s1Index];
+  state.s1Status[cur.id] = "ok";
+  saveState();
+  renderStage1();
+  document.getElementById("s1-answer-box").classList.add("show");
+});
+document.getElementById("s1-mark-wrong").addEventListener("click", () => {
+  const list = getFilteredHanzi();
+  if (!list.length) return;
+  const cur = list[state.s1Index];
+  state.s1Status[cur.id] = "wrong";
+  state.starred[cur.id] = true;
+  saveState();
+  renderStage1();
+  document.getElementById("s1-answer-box").classList.add("show");
+});
+document.getElementById("s1-star").addEventListener("click", () => {
+  const list = getFilteredHanzi();
+  if (!list.length) return;
+  const cur = list[state.s1Index];
+  state.starred[cur.id] = !state.starred[cur.id];
+  saveState();
+  renderStage1();
+  document.getElementById("s1-answer-box").classList.add("show");
+});
+
+// ==================== STAGE 2: CLOZE ====================
+let activeBlankId = null;
+
+function renderStage2() {
+  const data = CLOZE_SETS[state.s2Lesson];
+  const bankEl = document.getElementById("s2-word-bank");
+  const passageEl = document.getElementById("s2-passage-preview");
+  const qEl = document.getElementById("s2-questions");
+
+  const usedWords = new Set(data.items.map(it => state.s2Answers[it.id]).filter(Boolean));
+  bankEl.innerHTML = "";
+  data.bank.forEach(w => {
+    const chip = document.createElement("button");
+    chip.className = "bank-chip" + (usedWords.has(w) ? " used" : "");
+    chip.textContent = w;
+    chip.addEventListener("click", () => {
+      if (!activeBlankId) {
+        const firstEmpty = data.items.find(it => !state.s2Answers[it.id]) || data.items[0];
+        activeBlankId = firstEmpty.id;
+      }
+      state.s2Answers[activeBlankId] = w;
+      const idx = data.items.findIndex(it => it.id === activeBlankId);
+      const next = data.items.slice(idx + 1).find(it => !state.s2Answers[it.id]);
+      activeBlankId = next ? next.id : null;
+      saveState();
+      renderStage2();
+    });
+    bankEl.appendChild(chip);
+  });
+
+  // Render full paragraph with interactive blanks
+  passageEl.innerHTML = "";
+  let blankCounter = 0;
+  data.segments.forEach(seg => {
+    if (/^（\d+）$/.test(seg)) {
+      const it = data.items[blankCounter++];
+      const span = document.createElement("span");
+      const userVal = state.s2Answers[it.id] || "";
+      span.className = "cloze-blank" + (activeBlankId === it.id ? " active-blank" : "");
+      span.textContent = userVal ? `${it.num}. ${userVal}` : `${it.num}.（點選）`;
+      span.addEventListener("click", () => {
+        activeBlankId = it.id;
+        renderStage2();
+      });
+      passageEl.appendChild(span);
+    } else {
+      passageEl.appendChild(document.createTextNode(seg));
+    }
+  });
+
+  qEl.innerHTML = "";
+  const isChecked = !!state.s2Checked[state.s2Lesson];
+  data.items.forEach((it) => {
+    const userVal = state.s2Answers[it.id] || "";
+    const isCorrect = isChecked && userVal === it.answer;
+    const isWrong = isChecked && userVal !== it.answer;
+    const div = document.createElement("div");
+    div.className = "cloze-item" + (isCorrect ? " correct" : isWrong ? " wrong" : "");
+
+    const blankClass = "cloze-blank" + (activeBlankId === it.id ? " active-blank" : "");
+    div.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+        <div class="cloze-sentence" style="flex:1;">
+          <strong>(${it.num})</strong> ${it.before}<span class="${blankClass}" data-id="${it.id}">${userVal || "（點選填詞）"}</span>${it.after}
+        </div>
+        <button class="btn btn-star btn-sm ${state.starred[it.id] ? "starred" : ""}" data-star="${it.id}">
+          ${state.starred[it.id] ? "⭐ 已標記" : "⭐ 難題"}
+        </button>
+      </div>
+      ${isChecked ? `
+        <div style="margin-top:8px; font-size:0.9rem;">
+          ${isCorrect ? `<span style="color:var(--success); font-weight:700;">✅ 正確！</span>` : `<span style="color:var(--danger); font-weight:700;">❌ 正確答案：${it.answer}</span>`}
+          <span style="color:var(--text-muted); margin-left:8px;">｜ ${it.explain}</span>
+        </div>
+      ` : ""}
+    `;
+    div.querySelector(".cloze-blank").addEventListener("click", () => {
+      activeBlankId = it.id;
+      renderStage2();
+    });
+    div.querySelector("[data-star]").addEventListener("click", () => {
+      state.starred[it.id] = !state.starred[it.id];
+      saveState();
+      renderStage2();
+    });
+    qEl.appendChild(div);
+  });
+}
+
+document.querySelectorAll("#s2-filters .filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#s2-filters .filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.s2Lesson = btn.dataset.filter;
+    activeBlankId = null;
+    renderStage2();
+  });
+});
+document.getElementById("s2-check-all").addEventListener("click", () => {
+  state.s2Checked[state.s2Lesson] = true;
+  saveState();
+  renderStage2();
+});
+document.getElementById("s2-clear-all").addEventListener("click", () => {
+  CLOZE_SETS[state.s2Lesson].items.forEach(it => delete state.s2Answers[it.id]);
+  state.s2Checked[state.s2Lesson] = false;
+  activeBlankId = null;
+  saveState();
+  renderStage2();
+});
+
+// ==================== STAGE 3: GRAMMAR ====================
+function renderStage3() {
+  const container = document.getElementById("s3-container");
+  container.innerHTML = "";
+  const rev = new Set(getReviewItemIds());
+
+  let groups = GRAMMAR_GROUPS;
+  if (["L5", "L6", "L7", "L8"].includes(state.s3Filter)) {
+    groups = groups.filter(g => g.lesson === state.s3Filter);
+  }
+
+  let anyRendered = false;
+  groups.forEach(g => {
+    const qs = state.s3Filter === "starred" ? g.questions.filter(q => rev.has(q.id)) : g.questions;
+    if (qs.length === 0) return;
+    anyRendered = true;
+
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div class="pattern-header">
+        <div>
+          <span class="lesson-tag ${g.lesson.toLowerCase()}">${getLessonLabel(g.lesson)}</span>
+          <span class="pattern-badge" style="margin-left:8px;">${g.pattern}</span>
+        </div>
+        <div style="font-size:0.85rem; color:var(--text-muted);">${g.note}</div>
+      </div>
+    `;
+
+    qs.forEach(q => {
+      const qDiv = document.createElement("div");
+      qDiv.className = "q-block";
+      const val = state.s3Answers[q.id] || "";
+      const isDone = !!state.s3Done[q.id];
+      qDiv.innerHTML = `
+        <div class="q-prompt">${q.q}</div>
+        <textarea class="answer-input" rows="2" placeholder="請用上方句型寫出完整句子…">${val}</textarea>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; align-items:center;">
+          <button class="btn btn-primary btn-sm btn-check-g">檢查參考答案</button>
+          <button class="btn btn-sm ${isDone ? "btn-success" : ""} btn-done-g">${isDone ? "✅ 已掌握" : "標記已掌握"}</button>
+          <button class="btn btn-star btn-sm ${state.starred[q.id] ? "starred" : ""} btn-star-g">${state.starred[q.id] ? "⭐ 已標記難題" : "⭐ 標記難題"}</button>
+        </div>
+        <div class="model-answer">
+          <div><strong>參考答案：</strong>${q.ans}</div>
+          <div style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">💡 檢查重點：${q.tip}</div>
+        </div>
+      `;
+      qDiv.querySelector("textarea").addEventListener("input", (e) => {
+        state.s3Answers[q.id] = e.target.value;
+        saveState();
+      });
+      qDiv.querySelector(".btn-check-g").addEventListener("click", () => {
+        qDiv.querySelector(".model-answer").classList.toggle("show");
+      });
+      qDiv.querySelector(".btn-done-g").addEventListener("click", () => {
+        state.s3Done[q.id] = !state.s3Done[q.id];
+        saveState();
+        renderStage3();
+      });
+      qDiv.querySelector(".btn-star-g").addEventListener("click", () => {
+        state.starred[q.id] = !state.starred[q.id];
+        saveState();
+        renderStage3();
+      });
+      card.appendChild(qDiv);
+    });
+    container.appendChild(card);
+  });
+
+  if (!anyRendered) {
+    container.innerHTML = `<div class="card" style="color:var(--text-muted);">目前沒有標記的文法難題。</div>`;
+  }
+}
+
+document.querySelectorAll("#s3-filters .filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#s3-filters .filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.s3Filter = btn.dataset.filter;
+    renderStage3();
+  });
+});
+
+// ==================== STAGE 4: READING ====================
+function renderStage4() {
+  const container = document.getElementById("s4-container");
+  const data = READING_LESSONS[state.s4Lesson];
+  container.innerHTML = "";
+
+  const card = document.createElement("div");
+  card.className = "card";
+  const mindmapHtml = data.mindmap.map(m => `
+    <div class="mindmap-node">
+      <strong>${m.title}</strong>
+      <div>${m.desc}</div>
+    </div>
+  `).join("");
+
+  card.innerHTML = `
+    <h2 style="margin-top:0; font-size:1.15rem; color:var(--primary-dark);">${data.title}</h2>
+    <div class="mindmap-grid">${mindmapHtml}</div>
+    <div class="reading-text">${data.passage}</div>
+  `;
+
+  data.questions.forEach(q => {
+    const qDiv = document.createElement("div");
+    qDiv.className = "q-block";
+    const val = state.s4Answers[q.id] || "";
+    const isDone = !!state.s4Done[q.id];
+    qDiv.innerHTML = `
+      <div class="q-prompt">${q.q}</div>
+      <textarea class="answer-input" rows="2" placeholder="根據短文與心智圖寫出你的答案…">${val}</textarea>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+        <button class="btn btn-primary btn-sm btn-check-r">檢查答案</button>
+        <button class="btn btn-sm ${isDone ? "btn-success" : ""} btn-done-r">${isDone ? "✅ 已核對" : "標記已核對"}</button>
+        <button class="btn btn-star btn-sm ${state.starred[q.id] ? "starred" : ""} btn-star-r">${state.starred[q.id] ? "⭐ 已標記難題" : "⭐ 標記難題"}</button>
+      </div>
+      <div class="model-answer">
+        <div><strong>參考答案：</strong>${q.ans}</div>
+        <div style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">📌 出處：${q.note}</div>
+      </div>
+    `;
+    qDiv.querySelector("textarea").addEventListener("input", (e) => {
+      state.s4Answers[q.id] = e.target.value;
+      saveState();
+    });
+    qDiv.querySelector(".btn-check-r").addEventListener("click", () => {
+      qDiv.querySelector(".model-answer").classList.toggle("show");
+    });
+    qDiv.querySelector(".btn-done-r").addEventListener("click", () => {
+      state.s4Done[q.id] = !state.s4Done[q.id];
+      saveState();
+      renderStage4();
+    });
+    qDiv.querySelector(".btn-star-r").addEventListener("click", () => {
+      state.starred[q.id] = !state.starred[q.id];
+      saveState();
+      renderStage4();
+    });
+    card.appendChild(qDiv);
+  });
+
+  container.appendChild(card);
+}
+
+document.querySelectorAll("#s4-filters .filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#s4-filters .filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.s4Lesson = btn.dataset.filter;
+    renderStage4();
+  });
+});
+
+// ==================== REVIEW MODAL ====================
+document.getElementById("btnOpenReview").addEventListener("click", () => {
+  const body = document.getElementById("reviewModalBody");
+  const ids = new Set(getReviewItemIds());
+  if (ids.size === 0) {
+    body.innerHTML = `<p style="color:var(--text-muted);">目前沒有標記的難題或錯題。學生在練習時可點擊「⭐ 標記難題」，老師就能在這裡統一投影講解！</p>`;
+  } else {
+    let html = "";
+    const hItems = HANZI_WORDS.filter(w => ids.has(w.id));
+    if (hItems.length) {
+      html += `<h3>✍️ 第一階段：漢字難題 (${hItems.length})</h3><ul>`;
+      hItems.forEach(w => { html += `<li><span class="lesson-tag ${w.lesson.toLowerCase()}">${w.lesson}</span> <strong>${w.word}</strong> (${w.pinyin}) — ${w.hint}</li>`; });
+      html += `</ul>`;
+    }
+    const cItems = [];
+    Object.entries(CLOZE_SETS).forEach(([l, d]) => d.items.forEach(it => { if (ids.has(it.id)) cItems.push({ ...it, lesson:l }); }));
+    if (cItems.length) {
+      html += `<h3>🧩 第二階段：選詞填空難題 (${cItems.length})</h3><ul>`;
+      cItems.forEach(it => { html += `<li><span class="lesson-tag ${it.lesson.toLowerCase()}">${it.lesson}</span> ${it.before}<strong style="color:var(--primary-dark);">【${it.answer}】</strong>${it.after}</li>`; });
+      html += `</ul>`;
+    }
+    const gItems = [];
+    GRAMMAR_GROUPS.forEach(g => g.questions.forEach(q => { if (ids.has(q.id)) gItems.push({ ...q, pattern:g.pattern, lesson:g.lesson }); }));
+    if (gItems.length) {
+      html += `<h3>💬 第三階段：文法問答難題 (${gItems.length})</h3><ul>`;
+      gItems.forEach(q => { html += `<li><span class="lesson-tag ${q.lesson.toLowerCase()}">${q.lesson}</span> <strong>[${q.pattern}]</strong> ${q.q}<br><span style="color:var(--primary-dark);">參考答案：${q.ans}</span></li>`; });
+      html += `</ul>`;
+    }
+    const rItems = [];
+    Object.entries(READING_LESSONS).forEach(([l, d]) => d.questions.forEach(q => { if (ids.has(q.id)) rItems.push({ ...q, lesson:l }); }));
+    if (rItems.length) {
+      html += `<h3>📖 第四階段：閱讀問答難題 (${rItems.length})</h3><ul>`;
+      rItems.forEach(q => { html += `<li><span class="lesson-tag ${q.lesson.toLowerCase()}">${q.lesson}</span> ${q.q}<br><span style="color:var(--primary-dark);">參考答案：${q.ans}</span></li>`; });
+      html += `</ul>`;
+    }
+    body.innerHTML = html;
+  }
+  document.getElementById("reviewModal").classList.add("open");
+});
+
+document.getElementById("btnCloseReview").addEventListener("click", () => {
+  document.getElementById("reviewModal").classList.remove("open");
+});
+document.getElementById("reviewModal").addEventListener("click", (e) => {
+  if (e.target.id === "reviewModal") document.getElementById("reviewModal").classList.remove("open");
+});
+
+// ==================== INIT ====================
+loadState();
+const hashMatch = location.hash.match(/^#stage([1-4])$/);
+goToStage(hashMatch ? Number(hashMatch[1]) : state.stage, false);
+renderStage1();
+renderStage2();
+renderStage3();
+renderStage4();
+updateAllStats();
+</script>
+</body>
+</html>

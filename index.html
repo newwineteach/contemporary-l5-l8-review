@@ -826,6 +826,60 @@
       flex: 1;
       min-width: 140px;
     }
+
+    /* Live Classroom Sync */
+    .teacher-wall {
+      background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .student-live-banner {
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .sub-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.86rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sub-card img {
+      width: 100%;
+      height: 100px;
+      object-fit: contain;
+      background: #fafafa;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .exam-char-box {
+      width: clamp(92px, 24vw, 130px);
+      height: clamp(92px, 24vw, 130px);
+    }
+    .exam-char-box .ghost-char {
+      font-size: clamp(64px, 18vw, 96px);
+    }
   </style>
 </head>
 <body>
@@ -837,6 +891,7 @@
         <h1>當代社會剪影：復古風・地產地消・工作態度・林投樹下的身影</h1>
       </div>
       <div class="topbar-actions">
+        <button class="btn btn-primary btn-sm" id="btnLiveRoom">🌐 課堂連線（單機）</button>
         <button class="btn btn-star" id="btnOpenReview">
           ⭐ 難題 / 錯題總覽 (<span id="reviewCount">0</span>)
         </button>
@@ -892,6 +947,8 @@
   </nav>
 
   <main class="container">
+    <div id="teacherWall" class="teacher-wall hidden"></div>
+    <div id="studentLiveBanner" class="student-live-banner hidden"></div>
     <!-- STAGE 1: HANZI -->
     <section id="stage-1" class="stage-panel">
       <div class="filter-bar">
@@ -944,11 +1001,13 @@
             <button class="btn btn-sm" id="s1-undo">↶ 復原一筆</button>
             <button class="btn btn-sm" id="s1-clear">🧹 清除重寫</button>
             <button class="btn btn-sm" id="s1-toggle-ghost">👁️ 描紅參考</button>
+            <button class="btn btn-sm" id="s1-toggle-type">⌨️ 鍵盤輸入</button>
             <button class="btn btn-primary" id="s1-check">✅ 檢查標準答案</button>
+            <button class="btn btn-success hidden" id="s1-submit-live">📤 送出給老師</button>
           </div>
 
-          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
-            <input type="text" id="s1-type-input" class="answer-input" style="max-width:240px;" placeholder="也可用鍵盤輸入漢字核對…" />
+          <div id="s1-type-wrap" class="hidden" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
+            <input type="text" id="s1-type-input" class="answer-input" style="max-width:240px;" placeholder="輸入漢字核對…" />
             <button class="btn btn-sm" id="s1-type-check">核對打字</button>
             <span id="s1-type-result" style="font-weight:700; font-size:0.9rem;"></span>
           </div>
@@ -965,6 +1024,11 @@
                 <button class="btn btn-star btn-sm" id="s1-star">⭐ 標記難題</button>
               </div>
             </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+            <button class="btn" id="s1-bottom-prev" style="flex:1;">⬅️ 上一題</button>
+            <button class="btn btn-primary" id="s1-bottom-next" style="flex:1;">下一題 ➡️</button>
           </div>
         </div>
       </div>
@@ -1088,13 +1152,16 @@
           <button class="btn" id="spk-reset">🔄 重設</button>
           <button class="btn" id="spk-random">🎲 隨機抽題</button>
         </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+          <button class="btn" id="spk-bottom-prev" style="flex:1;">⬅️ 上一題</button>
+          <button class="btn btn-primary" id="spk-bottom-next" style="flex:1;">下一題 ➡️</button>
+        </div>
       </div>
     </section>
 
-    <div class="stage-pager" id="stagePager">
-      <button class="btn" id="pagerPrev">⬅️ 上一階段</button>
-      <span style="font-weight:700; color:var(--text-muted);" id="pagerLabel">第 1 頁 / 共 6 頁</span>
-      <button class="btn btn-primary" id="pagerNext">下一階段 ➡️</button>
+    <div class="stage-pager hidden" id="stagePager" style="justify-content:center;">
+      <button class="btn btn-primary" id="pagerNext" style="min-width:240px; font-size:1rem; padding:12px 24px;">🎉 本階段已完成！進入下一階段 ➡️</button>
     </div>
   </main>
 
@@ -1106,6 +1173,49 @@
         <button class="btn btn-sm" id="btnCloseReview">✕ 關閉</button>
       </div>
       <div class="modal-body" id="reviewModalBody"></div>
+    </div>
+  </div>
+
+  <!-- LIVE CLASSROOM MODAL -->
+  <div class="modal-backdrop" id="liveModal">
+    <div class="modal" style="max-width:560px;">
+      <div class="modal-header">
+        <h2 style="margin:0; font-size:1.15rem;">🌐 全班連線 / 各自練習設定</h2>
+        <button class="btn btn-sm" id="btnCloseLive">✕ 關閉</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-top:0; color:var(--text-muted); font-size:0.92rem;">
+          預設為「各自 / 兩人單機練習」。若要全班同步上課與即時看全班作答，請老師開房或學生輸入房號加入。
+        </p>
+        <div style="display:grid; gap:12px;">
+          <div class="card" style="margin:0; background:#f8fafc;">
+            <div style="font-weight:700; margin-bottom:8px;">👩‍🏫 我是老師（建立全班房間）</div>
+            <button class="btn btn-primary" id="btnCreateRoom" style="width:100%;">🚀 建立課堂房間並開啟作答牆</button>
+          </div>
+          <div class="card" style="margin:0; background:#f0fdfa;">
+            <div style="font-weight:700; margin-bottom:8px;">🧑‍🎓 我是學生（加入全班連線）</div>
+            <div style="display:grid; gap:8px;">
+              <input type="text" id="liveJoinCode" class="answer-input" placeholder="輸入 4 碼房號（例如 4821）" maxlength="10" />
+              <input type="text" id="liveJoinName" class="answer-input" placeholder="輸入你的名字（例如 小明 / 第1組）" maxlength="20" />
+              <button class="btn btn-primary" id="btnJoinRoom">🔗 加入課堂連線</button>
+            </div>
+          </div>
+          <button class="btn hidden" id="btnLeaveRoom">🔌 退出連線（切回各自／兩人單機模式）</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMAGE PREVIEW MODAL (FOR TEACHER WALL) -->
+  <div class="modal-backdrop" id="imgPreviewModal">
+    <div class="modal" style="max-width:520px; text-align:center;">
+      <div class="modal-header">
+        <h2 id="imgPreviewTitle" style="margin:0; font-size:1.1rem;">學生手寫放大</h2>
+        <button class="btn btn-sm" id="btnCloseImgPreview">✕ 關閉</button>
+      </div>
+      <div class="modal-body">
+        <img id="imgPreviewEl" src="" alt="學生手寫放大" style="max-width:100%; max-height:60vh; border:1px solid var(--border); border-radius:10px; background:#fff;" />
+      </div>
     </div>
   </div>
 
@@ -1459,7 +1569,8 @@ let state = {
   s6Done: {},       // { spk1: true }
   starred: {},      // { id: true }
   exam: {
-    hanzi: {},      // { eh1: "追求" }
+    hanzi: {},      // { eh1: "追求" } (optional fallback)
+    hanziStatus: {},// { eh1: "ok" | "wrong" }
     cloze: {},      // { ec1: "永續" }
     mc: {},         // { em1: "A" }
     open: {},       // { eo1: "..." }
@@ -1529,6 +1640,42 @@ function updateAllStats() {
     const s6Count = Object.keys(state.s6Done || {}).filter(k => state.s6Done[k]).length;
     s6Pill.textContent = `${s6Count} / ${SPEAKING_QUESTIONS.length}`;
   }
+  updateStagePager();
+}
+
+function isStageCompleted(n) {
+  if (n === 1) {
+    const list = getFilteredHanzi();
+    if (!list.length) return false;
+    return state.s1Index >= list.length - 1 || list.every(w => !!state.s1Status[w.id]);
+  }
+  if (n === 2) {
+    const data = CLOZE_SETS[state.s2Lesson];
+    return !!(state.s2Checked[state.s2Lesson] && data.items.every(it => !!state.s2Answers[it.id]));
+  }
+  if (n === 3) {
+    let groups = GRAMMAR_GROUPS;
+    if (["L5", "L6", "L7", "L8"].includes(state.s3Filter)) {
+      groups = groups.filter(g => g.lesson === state.s3Filter);
+    }
+    const qs = groups.flatMap(g => g.questions);
+    return qs.length > 0 && qs.every(q => !!state.s3Done[q.id]);
+  }
+  if (n === 4) {
+    const data = READING_LESSONS[state.s4Lesson];
+    return data.questions.every(q => !!state.s4Done[q.id]);
+  }
+  if (n === 5) {
+    return !!(state.exam && state.exam.submitted);
+  }
+  return false;
+}
+
+function updateStagePager() {
+  const pager = document.getElementById("stagePager");
+  if (!pager) return;
+  const done = state.stage < 6 && isStageCompleted(state.stage);
+  pager.classList.toggle("hidden", !done);
 }
 
 function getReviewItemIds() {
@@ -1554,20 +1701,17 @@ function goToStage(num, updateHash = true) {
   document.querySelectorAll(".stage-tab").forEach(t => t.classList.toggle("active", Number(t.dataset.stage) === n));
   document.querySelectorAll(".stage-panel").forEach(p => p.classList.add("hidden"));
   document.getElementById(`stage-${n}`).classList.remove("hidden");
-  document.getElementById("pagerLabel").textContent = `第 ${n} 頁 / 共 6 頁`;
-  document.getElementById("pagerPrev").disabled = n === 1;
-  document.getElementById("pagerNext").disabled = n === 6;
   if (updateHash && location.hash !== `#stage${n}`) {
     history.replaceState(null, "", `#stage${n}`);
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
   saveState();
+  if (typeof syncTeacherState === "function") syncTeacherState();
 }
 
 document.querySelectorAll(".stage-tab").forEach(btn => {
   btn.addEventListener("click", () => goToStage(btn.dataset.stage));
 });
-document.getElementById("pagerPrev").addEventListener("click", () => goToStage(state.stage - 1));
 document.getElementById("pagerNext").addEventListener("click", () => goToStage(state.stage + 1));
 window.addEventListener("hashchange", () => {
   const m = location.hash.match(/^#stage([1-6])$/);
@@ -1767,12 +1911,21 @@ document.getElementById("s1-prev").addEventListener("click", () => {
   if (!list.length) return;
   state.s1Index = (state.s1Index - 1 + list.length) % list.length;
   renderStage1();
+  updateStagePager();
+  if (typeof syncTeacherState === "function") syncTeacherState();
 });
 document.getElementById("s1-next").addEventListener("click", () => {
   const list = getFilteredHanzi();
   if (!list.length) return;
   state.s1Index = (state.s1Index + 1) % list.length;
   renderStage1();
+  updateStagePager();
+  if (typeof syncTeacherState === "function") syncTeacherState();
+});
+document.getElementById("s1-bottom-prev").addEventListener("click", () => document.getElementById("s1-prev").click());
+document.getElementById("s1-bottom-next").addEventListener("click", () => document.getElementById("s1-next").click());
+document.getElementById("s1-toggle-type").addEventListener("click", () => {
+  document.getElementById("s1-type-wrap").classList.toggle("hidden");
 });
 document.getElementById("s1-mobile-select").addEventListener("change", (e) => {
   state.s1Index = Number(e.target.value);
@@ -2346,7 +2499,10 @@ const MOCK_EXAM = {
 function calcExamScore() {
   let hanziScore = 0;
   MOCK_EXAM.hanzi.forEach(h => {
-    if ((state.exam.hanzi[h.id] || "").trim() === h.word) hanziScore += 2;
+    const st = state.exam.hanziStatus && state.exam.hanziStatus[h.id];
+    if (st === "ok" || (!st && (state.exam.hanzi[h.id] || "").trim() === h.word)) {
+      hanziScore += 2;
+    }
   });
   let clozeScore = 0;
   MOCK_EXAM.cloze.items.forEach(it => {
@@ -2393,16 +2549,18 @@ function renderStage5() {
 
   container.innerHTML = "";
 
-  // Part 1: Hanzi (20 pts)
+  // Part 1: Hanzi Handwriting (20 pts)
   const card1 = document.createElement("div");
   card1.className = "card";
-  card1.innerHTML = `<h3 style="margin-top:0; color:var(--primary-dark);">第一大題：看拼音寫漢字（每題 2 分，共 20 分）</h3>`;
+  card1.innerHTML = `<h3 style="margin-top:0; color:var(--primary-dark);">第一大題：看拼音寫漢字（每題 2 分，共 20 分｜手機可直接手寫，交卷後核對標準漢字自評）</h3>`;
   const grid1 = document.createElement("div");
   grid1.className = "exam-hanzi-grid";
   MOCK_EXAM.hanzi.forEach((h, idx) => {
-    const val = state.exam.hanzi[h.id] || "";
-    const isOk = submitted && val.trim() === h.word;
-    const isBad = submitted && val.trim() !== h.word;
+    const st = (state.exam.hanziStatus && state.exam.hanziStatus[h.id]) || "";
+    const isOk = submitted && st === "ok";
+    const isBad = submitted && st === "wrong";
+    const chars = Array.from(h.word);
+    const stacks = chars.map(() => []);
     const item = document.createElement("div");
     item.className = "exam-hanzi-card" + (isOk ? " correct" : isBad ? " wrong" : "");
     item.innerHTML = `
@@ -2414,13 +2572,106 @@ function renderStage5() {
         <button class="btn btn-sm" type="button" data-speak="${h.word}">🔊 發音</button>
       </div>
       <div style="font-size:0.86rem; color:var(--text-muted); margin-bottom:8px;">${h.hint}</div>
-      <input type="text" class="answer-input" placeholder="請輸入漢字…" value="${val.replace(/"/g, '&quot;')}" />
+      <div class="canvas-row exam-canvas-row" style="margin:8px 0;"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+        <button class="btn btn-sm" type="button" data-eh-undo>↶ 復原一筆</button>
+        <button class="btn btn-sm" type="button" data-eh-clear>🧹 清除重寫</button>
+      </div>
       ${submitted ? `
-        <div style="margin-top:6px; font-size:0.88rem; font-weight:700;">
-          ${isOk ? `<span style="color:var(--success);">✅ 正確（+2分）</span>` : `<span style="color:var(--danger);">❌ 正確答案：${h.word}</span>`}
+        <div style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);">
+          <div style="font-size:0.9rem; font-weight:700; margin-bottom:6px;">
+            標準漢字：<span style="font-family:var(--font-kai); font-size:1.5rem; color:var(--primary-dark); letter-spacing:4px;">${h.word}</span>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-sm ${st === "ok" ? "btn-success" : ""}" type="button" data-eh-ok>✅ 我寫對了 (+2分)</button>
+            <button class="btn btn-sm ${st === "wrong" ? "btn-danger" : ""}" type="button" data-eh-wrong>❌ 寫錯了 (0分)</button>
+          </div>
         </div>
       ` : ""}
     `;
+
+    let lastCharIdx = 0;
+    const row = item.querySelector(".exam-canvas-row");
+    chars.forEach((ch, cIdx) => {
+      const box = document.createElement("div");
+      box.className = "char-box exam-char-box";
+      box.innerHTML = `
+        <svg class="grid-bg" viewBox="0 0 100 100">
+          <line x1="50" y1="0" x2="50" y2="100" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1"/>
+          <line x1="0" y1="50" x2="100" y2="50" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1"/>
+        </svg>
+        <canvas width="280" height="280"></canvas>
+      `;
+      const canvas = box.querySelector("canvas");
+      const ctx = canvas.getContext("2d");
+      ctx.lineWidth = 8;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "#1e293b";
+
+      // Restore saved drawing if exists
+      const savedImg = state.exam.hanzi && state.exam.hanzi[`${h.id}_${cIdx}`];
+      if (savedImg && savedImg.startsWith("data:image/")) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        img.src = savedImg;
+      }
+
+      let drawing = false;
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: (e.clientX - rect.left) * (canvas.width / rect.width),
+          y: (e.clientY - rect.top) * (canvas.height / rect.height)
+        };
+      };
+      const start = (e) => {
+        e.preventDefault();
+        lastCharIdx = cIdx;
+        stacks[cIdx].push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+        if (stacks[cIdx].length > 20) stacks[cIdx].shift();
+        drawing = true;
+        canvas.setPointerCapture(e.pointerId);
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      };
+      const move = (e) => {
+        if (!drawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      };
+      const end = (e) => {
+        if (!drawing) return;
+        drawing = false;
+        try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+        try { state.exam.hanzi[`${h.id}_${cIdx}`] = canvas.toDataURL("image/png"); saveState(); } catch (_) {}
+      };
+      canvas.addEventListener("pointerdown", start);
+      canvas.addEventListener("pointermove", move);
+      canvas.addEventListener("pointerup", end);
+      canvas.addEventListener("pointercancel", end);
+      row.appendChild(box);
+    });
+
+    item.querySelector("[data-eh-undo]").addEventListener("click", () => {
+      const canvases = row.querySelectorAll("canvas");
+      const stArr = stacks[lastCharIdx];
+      if (stArr && stArr.length && canvases[lastCharIdx]) {
+        canvases[lastCharIdx].getContext("2d").putImageData(stArr.pop(), 0, 0);
+        try { state.exam.hanzi[`${h.id}_${lastCharIdx}`] = canvases[lastCharIdx].toDataURL("image/png"); saveState(); } catch (_) {}
+      }
+    });
+    item.querySelector("[data-eh-clear]").addEventListener("click", () => {
+      row.querySelectorAll("canvas").forEach((c, cIdx) => {
+        c.getContext("2d").clearRect(0, 0, c.width, c.height);
+        stacks[cIdx] = [];
+        delete state.exam.hanzi[`${h.id}_${cIdx}`];
+      });
+      saveState();
+    });
     item.querySelector("[data-speak]").addEventListener("click", () => {
       if (!("speechSynthesis" in window)) return;
       const utter = new SpeechSynthesisUtterance(h.word);
@@ -2429,10 +2680,20 @@ function renderStage5() {
       window.speechSynthesis.cancel();
       window.speechSynthesis.speak(utter);
     });
-    item.querySelector("input").addEventListener("input", (e) => {
-      state.exam.hanzi[h.id] = e.target.value;
-      saveState();
-    });
+    if (submitted) {
+      item.querySelector("[data-eh-ok]").addEventListener("click", () => {
+        if (!state.exam.hanziStatus) state.exam.hanziStatus = {};
+        state.exam.hanziStatus[h.id] = "ok";
+        saveState();
+        renderStage5();
+      });
+      item.querySelector("[data-eh-wrong]").addEventListener("click", () => {
+        if (!state.exam.hanziStatus) state.exam.hanziStatus = {};
+        state.exam.hanziStatus[h.id] = "wrong";
+        saveState();
+        renderStage5();
+      });
+    }
     grid1.appendChild(item);
   });
   card1.appendChild(grid1);
@@ -2707,6 +2968,8 @@ function renderStage6(resetTimer = true) {
   document.getElementById("spk-grammar").textContent = cur.grammar;
   document.getElementById("spk-prev").disabled = state.s6Index === 0;
   document.getElementById("spk-next").disabled = state.s6Index === SPEAKING_QUESTIONS.length - 1;
+  document.getElementById("spk-bottom-prev").disabled = state.s6Index === 0;
+  document.getElementById("spk-bottom-next").disabled = state.s6Index === SPEAKING_QUESTIONS.length - 1;
 
   const isDone = !!(state.s6Done && state.s6Done[cur.id]);
   const doneBtn = document.getElementById("spk-done");
@@ -2735,6 +2998,7 @@ document.getElementById("spk-prev").addEventListener("click", () => {
     state.s6Index--;
     saveState();
     renderStage6(true);
+    if (typeof syncTeacherState === "function") syncTeacherState();
   }
 });
 document.getElementById("spk-next").addEventListener("click", () => {
@@ -2742,8 +3006,11 @@ document.getElementById("spk-next").addEventListener("click", () => {
     state.s6Index++;
     saveState();
     renderStage6(true);
+    if (typeof syncTeacherState === "function") syncTeacherState();
   }
 });
+document.getElementById("spk-bottom-prev").addEventListener("click", () => document.getElementById("spk-prev").click());
+document.getElementById("spk-bottom-next").addEventListener("click", () => document.getElementById("spk-next").click());
 document.getElementById("spk-random").addEventListener("click", () => {
   const n = SPEAKING_QUESTIONS.length;
   state.s6Index = (state.s6Index + 1 + Math.floor(Math.random() * (n - 1))) % n;
@@ -2771,9 +3038,335 @@ document.getElementById("spk-read-lesson").addEventListener("click", () => {
   goToStage(4);
 });
 
+// ==================== LIVE CLASSROOM SYNC ====================
+const LIVE = {
+  ws: null,
+  role: "solo", // "solo" | "teacher" | "student"
+  code: "",
+  name: "",
+  uid: localStorage.getItem("live_uid_v1") || (() => { const u = "u_" + Math.random().toString(36).slice(2, 10); localStorage.setItem("live_uid_v1", u); return u; })(),
+  followTeacher: true,
+  roster: { teacherCount: 0, students: [] },
+  submissions: {}
+};
+
+function updateLiveUI() {
+  const btn = document.getElementById("btnLiveRoom");
+  const wall = document.getElementById("teacherWall");
+  const banner = document.getElementById("studentLiveBanner");
+  const leaveBtn = document.getElementById("btnLeaveRoom");
+  const s1LiveBtn = document.getElementById("s1-submit-live");
+
+  if (LIVE.role === "solo") {
+    btn.textContent = "🌐 課堂連線（單機）";
+    btn.className = "btn btn-primary btn-sm";
+    wall.classList.add("hidden");
+    banner.classList.add("hidden");
+    leaveBtn.classList.add("hidden");
+    s1LiveBtn.classList.add("hidden");
+  } else if (LIVE.role === "teacher") {
+    btn.textContent = `👩‍🏫 房號 ${LIVE.code} (${LIVE.roster.students.length}人)`;
+    btn.className = "btn btn-success btn-sm";
+    wall.classList.remove("hidden");
+    banner.classList.add("hidden");
+    leaveBtn.classList.remove("hidden");
+    s1LiveBtn.classList.add("hidden");
+    renderTeacherWall();
+  } else {
+    btn.textContent = `🟢 已連線 ${LIVE.code} (${LIVE.name})`;
+    btn.className = "btn btn-success btn-sm";
+    wall.classList.add("hidden");
+    banner.classList.remove("hidden");
+    leaveBtn.classList.remove("hidden");
+    s1LiveBtn.classList.remove("hidden");
+    banner.innerHTML = `
+      <div>
+        <strong>🟢 全班連線中</strong>｜房號：<code>${LIVE.code}</code>｜學生：<strong>${LIVE.name}</strong>
+        <span style="color:var(--text-muted); margin-left:8px;">${LIVE.followTeacher ? "（畫面跟隨老師同步）" : "（自由作答中）"}</span>
+      </div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button class="btn btn-sm btn-success" id="btnQuickSubmitCurrent">📤 送出目前畫面給老師</button>
+      </div>
+    `;
+    document.getElementById("btnQuickSubmitCurrent").addEventListener("click", submitCurrentStageWork);
+  }
+}
+
+function renderTeacherWall() {
+  const wall = document.getElementById("teacherWall");
+  if (LIVE.role !== "teacher") return;
+  const joinUrl = `${location.origin}${location.pathname}?room=${LIVE.code}`;
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=${encodeURIComponent(joinUrl)}`;
+  const subs = Object.values(LIVE.submissions || {}).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+  wall.innerHTML = `
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+      <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+        <img src="${qrUrl}" alt="加入房間 QR" style="width:86px; height:86px; border-radius:8px; border:1px solid var(--border); background:#fff; padding:4px;" />
+        <div>
+          <div style="font-size:1.1rem; font-weight:800; color:var(--primary-dark);">
+            👩‍🏫 老師控台｜房號：<span style="background:var(--primary); color:#fff; padding:2px 10px; border-radius:8px; letter-spacing:2px;">${LIVE.code}</span>
+          </div>
+          <div style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">
+            已連線學生（${LIVE.roster.students.length} 人）：${LIVE.roster.students.map(s => `<span class="pill" style="margin-right:4px;">${s.name}</span>`).join("") || "等待學生加入…"}
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+            <button class="btn btn-sm" id="btnCopyJoinUrl">📋 複製加入連結</button>
+            <button class="btn btn-sm ${LIVE.followTeacher ? "btn-primary" : ""}" id="btnToggleFollow">
+              ${LIVE.followTeacher ? "🔄 學生同步跟隨：開" : "🔓 學生自由作答：關"}
+            </button>
+            <button class="btn btn-sm" id="btnClearSubs">🧹 清空作答牆</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:12px; font-weight:700; font-size:0.95rem;">
+      📋 全班即時作答牆（${subs.length} 筆）— 點擊手寫圖片可放大投影：
+    </div>
+    <div class="sub-grid">
+      ${subs.length ? subs.map((s, idx) => `
+        <div class="sub-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>${s.studentName}</strong>
+            <span class="pill">${s.label || s.itemKey}</span>
+          </div>
+          ${s.image ? `<img src="${s.image}" data-sub-idx="${idx}" alt="${s.studentName}" />` : ""}
+          ${s.text ? `<div style="background:#f8fafc; padding:6px 8px; border-radius:6px; word-break:break-word;">${s.text.replace(/</g, "&lt;")}</div>` : ""}
+        </div>
+      `).join("") : `<div style="color:var(--text-muted); font-size:0.9rem;">尚未收到學生送出的作答。</div>`}
+    </div>
+  `;
+
+  wall.querySelector("#btnCopyJoinUrl").addEventListener("click", () => {
+    navigator.clipboard?.writeText(joinUrl);
+    alert("已複製學生加入連結：\n" + joinUrl);
+  });
+  wall.querySelector("#btnToggleFollow").addEventListener("click", () => {
+    LIVE.followTeacher = !LIVE.followTeacher;
+    syncTeacherState();
+    renderTeacherWall();
+  });
+  wall.querySelector("#btnClearSubs").addEventListener("click", () => {
+    if (LIVE.ws && LIVE.ws.readyState === 1) {
+      LIVE.ws.send(JSON.stringify({ type: "clear_submissions" }));
+    }
+  });
+  wall.querySelectorAll("img[data-sub-idx]").forEach(img => {
+    img.addEventListener("click", () => {
+      const sub = subs[Number(img.dataset.subIdx)];
+      if (!sub) return;
+      document.getElementById("imgPreviewTitle").textContent = `${sub.studentName} — ${sub.label || sub.itemKey}`;
+      document.getElementById("imgPreviewEl").src = sub.image;
+      document.getElementById("imgPreviewModal").classList.add("open");
+    });
+  });
+}
+
+function syncTeacherState() {
+  if (LIVE.role !== "teacher" || !LIVE.ws || LIVE.ws.readyState !== 1) return;
+  LIVE.ws.send(JSON.stringify({
+    type: "teacher_sync",
+    followTeacher: LIVE.followTeacher,
+    stage: state.stage,
+    s1Filter: state.s1Filter,
+    s1Index: state.s1Index,
+    s2Lesson: state.s2Lesson,
+    s3Filter: state.s3Filter,
+    s4Lesson: state.s4Lesson,
+    s6Index: state.s6Index
+  }));
+}
+
+function connectLiveRoom(role, code, name) {
+  if (LIVE.ws) {
+    try { LIVE.ws.close(); } catch (_) {}
+  }
+  LIVE.role = role;
+  LIVE.code = code;
+  LIVE.name = name;
+  const proto = location.protocol === "https:" ? "wss:" : "ws:";
+  const wsUrl = `${proto}//${location.host}/api/room/${encodeURIComponent(code)}?role=${role}&name=${encodeURIComponent(name)}&uid=${encodeURIComponent(LIVE.uid)}`;
+  const ws = new WebSocket(wsUrl);
+  LIVE.ws = ws;
+
+  ws.addEventListener("message", (evt) => {
+    let msg;
+    try { msg = JSON.parse(evt.data); } catch { return; }
+    if (msg.type === "init") {
+      LIVE.roster = msg.roster || LIVE.roster;
+      if (role === "teacher" && msg.roomState?.submissions) {
+        LIVE.submissions = msg.roomState.submissions;
+      }
+      if (role === "student" && msg.roomState) {
+        applyTeacherSync(msg.roomState);
+      }
+      updateLiveUI();
+    } else if (msg.type === "roster") {
+      LIVE.roster = msg.roster || LIVE.roster;
+      updateLiveUI();
+    } else if (msg.type === "sync" && role === "student") {
+      applyTeacherSync(msg.roomState);
+      updateLiveUI();
+    } else if (msg.type === "submission" && role === "teacher") {
+      LIVE.submissions[msg.subKey] = msg.sub;
+      renderTeacherWall();
+    } else if (msg.type === "submissions_cleared" && role === "teacher") {
+      LIVE.submissions = {};
+      renderTeacherWall();
+    } else if (msg.type === "submit_ack") {
+      const btn = document.getElementById("s1-submit-live");
+      if (btn) {
+        const old = btn.textContent;
+        btn.textContent = "✅ 已送出給老師！";
+        setTimeout(() => { btn.textContent = "📤 送出給老師"; }, 1800);
+      }
+    }
+  });
+  ws.addEventListener("close", () => {
+    if (LIVE.ws === ws) LIVE.ws = null;
+  });
+  updateLiveUI();
+}
+
+function applyTeacherSync(rs) {
+  if (!rs) return;
+  LIVE.followTeacher = !!rs.followTeacher;
+  if (!LIVE.followTeacher) return;
+  if (rs.s1Filter) state.s1Filter = rs.s1Filter;
+  if (typeof rs.s1Index === "number") state.s1Index = rs.s1Index;
+  if (rs.s2Lesson) state.s2Lesson = rs.s2Lesson;
+  if (rs.s3Filter) state.s3Filter = rs.s3Filter;
+  if (rs.s4Lesson) state.s4Lesson = rs.s4Lesson;
+  if (typeof rs.s6Index === "number") state.s6Index = rs.s6Index;
+  if (rs.stage && rs.stage !== state.stage) goToStage(rs.stage);
+  renderStage1();
+  renderStage2();
+  renderStage3();
+  renderStage4();
+  renderStage6(false);
+}
+
+function combineHanziCanvases() {
+  const canvases = Array.from(document.querySelectorAll("#s1-canvases canvas"));
+  if (!canvases.length) return "";
+  const size = 180;
+  const out = document.createElement("canvas");
+  out.width = size * canvases.length;
+  out.height = size;
+  const ctx = out.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, out.width, out.height);
+  canvases.forEach((c, i) => {
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.strokeRect(i * size, 0, size, size);
+    ctx.drawImage(c, i * size, 0, size, size);
+  });
+  return out.toDataURL("image/png");
+}
+
+function submitCurrentStageWork() {
+  if (LIVE.role !== "student" || !LIVE.ws || LIVE.ws.readyState !== 1) return;
+  if (state.stage === 1) {
+    const cur = getFilteredHanzi()[state.s1Index];
+    if (!cur) return;
+    const img = combineHanziCanvases();
+    LIVE.ws.send(JSON.stringify({
+      type: "submit_work",
+      itemKey: `s1_${cur.id}`,
+      label: `漢字：${cur.pinyin}`,
+      kind: "hanzi",
+      image: img,
+      text: document.getElementById("s1-type-input").value.trim()
+    }));
+  } else if (state.stage === 2) {
+    const data = CLOZE_SETS[state.s2Lesson];
+    const summary = data.items.map(it => `(${it.num})${state.s2Answers[it.id] || "＿"}`).join(" ");
+    LIVE.ws.send(JSON.stringify({
+      type: "submit_work",
+      itemKey: `s2_${state.s2Lesson}`,
+      label: `填空 ${state.s2Lesson}`,
+      kind: "cloze",
+      text: summary
+    }));
+  } else if (state.stage === 3) {
+    const filled = Object.entries(state.s3Answers).filter(([, v]) => v && v.trim()).slice(-2).map(([k, v]) => `${k}: ${v}`).join(" | ");
+    LIVE.ws.send(JSON.stringify({
+      type: "submit_work",
+      itemKey: `s3_${state.s3Filter}`,
+      label: `文法問答`,
+      kind: "text",
+      text: filled || "（已完成練習）"
+    }));
+  } else if (state.stage === 4) {
+    const data = READING_LESSONS[state.s4Lesson];
+    const summary = data.questions.map(q => state.s4Answers[q.id] || "").filter(Boolean).join(" / ");
+    LIVE.ws.send(JSON.stringify({
+      type: "submit_work",
+      itemKey: `s4_${state.s4Lesson}`,
+      label: `閱讀 ${state.s4Lesson}`,
+      kind: "text",
+      text: summary || "（已完成閱讀）"
+    }));
+  } else if (state.stage === 5) {
+    const s = calcExamScore();
+    LIVE.ws.send(JSON.stringify({
+      type: "submit_work",
+      itemKey: "s5_exam",
+      label: "模擬考成績",
+      kind: "exam",
+      text: `總分 ${s.total}/100（選擇${s.mcScore} 填空${s.clozeScore} 漢字${s.hanziScore} 問答${s.openScore}）`
+    }));
+  } else if (state.stage === 6) {
+    const cur = SPEAKING_QUESTIONS[state.s6Index];
+    LIVE.ws.send(JSON.stringify({
+      type: "submit_work",
+      itemKey: `s6_${cur.id}`,
+      label: `口說第${state.s6Index + 1}題`,
+      kind: "speaking",
+      text: `已完成口說計時練習（${cur.lesson}）`
+    }));
+  }
+}
+
+document.getElementById("s1-submit-live").addEventListener("click", submitCurrentStageWork);
+document.getElementById("btnLiveRoom").addEventListener("click", () => {
+  document.getElementById("liveModal").classList.add("open");
+});
+document.getElementById("btnCloseLive").addEventListener("click", () => {
+  document.getElementById("liveModal").classList.remove("open");
+});
+document.getElementById("btnCloseImgPreview").addEventListener("click", () => {
+  document.getElementById("imgPreviewModal").classList.remove("open");
+});
+document.getElementById("btnCreateRoom").addEventListener("click", async () => {
+  try {
+    const res = await fetch("/api/room/create", { method: "POST" });
+    const data = await res.json();
+    document.getElementById("liveModal").classList.remove("open");
+    connectLiveRoom("teacher", data.code, "老師");
+  } catch (e) {
+    alert("建立房間失敗，請確認已部署到 Cloudflare Workers。");
+  }
+});
+document.getElementById("btnJoinRoom").addEventListener("click", () => {
+  const code = document.getElementById("liveJoinCode").value.trim();
+  const name = document.getElementById("liveJoinName").value.trim() || "同學";
+  if (!code) { alert("請輸入 4 碼房號！"); return; }
+  document.getElementById("liveModal").classList.remove("open");
+  connectLiveRoom("student", code, name);
+});
+document.getElementById("btnLeaveRoom").addEventListener("click", () => {
+  if (LIVE.ws) { try { LIVE.ws.close(); } catch (_) {} LIVE.ws = null; }
+  LIVE.role = "solo";
+  LIVE.code = "";
+  document.getElementById("liveModal").classList.remove("open");
+  updateLiveUI();
+});
+
 // ==================== INIT ====================
 loadState();
-if (!state.exam) state.exam = { hanzi: {}, cloze: {}, mc: {}, open: {}, openScore: {}, submitted: false };
+if (!state.exam) state.exam = { hanzi: {}, hanziStatus: {}, cloze: {}, mc: {}, open: {}, openScore: {}, submitted: false };
+if (!state.exam.hanziStatus) state.exam.hanziStatus = {};
 if (!state.s6Done) state.s6Done = {};
 if (typeof state.s6Index !== "number") state.s6Index = 0;
 const hashMatch = location.hash.match(/^#stage([1-6])$/);
@@ -2785,6 +3378,12 @@ renderStage4();
 renderStage5();
 renderStage6(true);
 updateAllStats();
+
+const roomParam = new URLSearchParams(location.search).get("room");
+if (roomParam) {
+  document.getElementById("liveJoinCode").value = roomParam;
+  document.getElementById("liveModal").classList.add("open");
+}
 </script>
 </body>
 </html>

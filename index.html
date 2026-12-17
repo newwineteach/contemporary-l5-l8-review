@@ -1043,9 +1043,10 @@
           <button class="filter-btn" data-filter="L7">第七課：工作態度 (7題)</button>
           <button class="filter-btn" data-filter="L8">第八課：林投樹下的身影 (7題)</button>
         </div>
-        <div style="display:flex; gap:8px;">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-primary btn-sm" id="s2-check-all">✅ 檢查本課全部答案</button>
           <button class="btn btn-sm" id="s2-clear-all">🔄 重寫本課</button>
+          <button class="btn btn-success btn-sm live-student-only hidden" data-live-send>📤 送出給老師</button>
         </div>
       </div>
 
@@ -1070,6 +1071,7 @@
           <button class="filter-btn" data-filter="L8">第八課 (8題)</button>
           <button class="filter-btn" data-filter="starred">⭐ 只看難題</button>
         </div>
+        <button class="btn btn-success btn-sm live-student-only hidden" data-live-send>📤 送出文法作答給老師</button>
       </div>
       <div id="s3-container"></div>
     </section>
@@ -1083,6 +1085,7 @@
           <button class="filter-btn" data-filter="L7">第七課：工作態度與你的未來</button>
           <button class="filter-btn" data-filter="L8">第八課：林投樹下的身影</button>
         </div>
+        <button class="btn btn-success btn-sm live-student-only hidden" data-live-send>📤 送出閱讀作答給老師</button>
       </div>
       <div id="s4-container"></div>
     </section>
@@ -1102,6 +1105,7 @@
           <button class="btn btn-sm" id="exam-print">🖨️ 列印試卷</button>
           <button class="btn btn-sm" id="exam-reset">🔄 重寫模擬考</button>
           <button class="btn btn-primary btn-sm" id="exam-submit">✅ 交卷計分</button>
+          <button class="btn btn-success btn-sm live-student-only hidden" data-live-send>📤 送出模擬考給老師</button>
         </div>
       </div>
 
@@ -1151,6 +1155,7 @@
           <button class="btn btn-primary" id="spk-start">▶ 開始計時</button>
           <button class="btn" id="spk-reset">🔄 重設</button>
           <button class="btn" id="spk-random">🎲 隨機抽題</button>
+          <button class="btn btn-success live-student-only hidden" data-live-send>📤 回報給老師</button>
         </div>
 
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
@@ -2876,11 +2881,12 @@ document.getElementById("exam-submit").addEventListener("click", () => {
   }
   saveState();
   renderStage5();
+  if (LIVE.role === "student") submitCurrentStageWork();
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 document.getElementById("exam-reset").addEventListener("click", () => {
   if (confirm("確定要清空模擬考的作答紀錄並重新計時嗎？")) {
-    state.exam = { hanzi: {}, cloze: {}, mc: {}, open: {}, openScore: {}, submitted: false };
+    state.exam = { hanzi: {}, hanziStatus: {}, cloze: {}, mc: {}, open: {}, openScore: {}, submitted: false };
     examSecondsLeft = 40 * 60;
     updateTimerDisplay();
     if (examTimerId) {
@@ -3056,6 +3062,7 @@ function updateLiveUI() {
   const banner = document.getElementById("studentLiveBanner");
   const leaveBtn = document.getElementById("btnLeaveRoom");
   const s1LiveBtn = document.getElementById("s1-submit-live");
+  const liveOnlyBtns = document.querySelectorAll(".live-student-only");
 
   if (LIVE.role === "solo") {
     btn.textContent = "🌐 課堂連線（單機）";
@@ -3064,6 +3071,7 @@ function updateLiveUI() {
     banner.classList.add("hidden");
     leaveBtn.classList.add("hidden");
     s1LiveBtn.classList.add("hidden");
+    liveOnlyBtns.forEach(b => b.classList.add("hidden"));
   } else if (LIVE.role === "teacher") {
     btn.textContent = `👩‍🏫 房號 ${LIVE.code} (${LIVE.roster.students.length}人)`;
     btn.className = "btn btn-success btn-sm";
@@ -3071,6 +3079,7 @@ function updateLiveUI() {
     banner.classList.add("hidden");
     leaveBtn.classList.remove("hidden");
     s1LiveBtn.classList.add("hidden");
+    liveOnlyBtns.forEach(b => b.classList.add("hidden"));
     renderTeacherWall();
   } else {
     btn.textContent = `🟢 已連線 ${LIVE.code} (${LIVE.name})`;
@@ -3079,6 +3088,7 @@ function updateLiveUI() {
     banner.classList.remove("hidden");
     leaveBtn.classList.remove("hidden");
     s1LiveBtn.classList.remove("hidden");
+    liveOnlyBtns.forEach(b => b.classList.remove("hidden"));
     banner.innerHTML = `
       <div>
         <strong>🟢 全班連線中</strong>｜房號：<code>${LIVE.code}</code>｜學生：<strong>${LIVE.name}</strong>
@@ -3329,6 +3339,13 @@ function submitCurrentStageWork() {
 }
 
 document.getElementById("s1-submit-live").addEventListener("click", submitCurrentStageWork);
+document.querySelectorAll("[data-live-send]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    submitCurrentStageWork();
+    btn.textContent = "✅ 已送出給老師！";
+    setTimeout(() => { btn.textContent = "📤 送出給老師"; }, 1800);
+  });
+});
 document.getElementById("btnLiveRoom").addEventListener("click", () => {
   document.getElementById("liveModal").classList.add("open");
 });

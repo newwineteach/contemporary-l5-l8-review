@@ -97,15 +97,14 @@
       margin: 18px auto 0;
       padding: 0 20px;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 10px;
     }
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .stage-nav { grid-template-columns: repeat(3, 1fr); }
     }
     @media (max-width: 600px) {
       .stage-nav { grid-template-columns: repeat(2, 1fr); }
-      .stage-tab[data-stage="5"] { grid-column: 1 / -1; }
     }
     .stage-tab {
       background: var(--surface);
@@ -735,6 +734,98 @@
       body { background: #fff; }
       .card { box-shadow: none; border: 1px solid #cbd5e1; break-inside: avoid; }
     }
+
+    /* Stage 6: Speaking Timer */
+    .spk-nav {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .spk-nav select {
+      flex: 1;
+      min-height: 44px;
+      padding: 6px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      background: #fff;
+      color: var(--primary-dark);
+    }
+    .spk-question {
+      font-size: clamp(1.18rem, 2.5vw, 1.45rem);
+      font-weight: 700;
+      line-height: 1.65;
+      margin: 10px 0 14px;
+    }
+    body.projector-mode .spk-question {
+      font-size: 1.65rem;
+    }
+    .spk-grammar-box {
+      padding: 12px 15px;
+      border-left: 4px solid var(--primary);
+      background: #f0fdfa;
+      border-radius: 8px;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+    }
+    .spk-clock-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .spk-clock {
+      font: 800 2.3rem/1.1 monospace;
+      color: var(--primary-dark);
+      font-variant-numeric: tabular-nums;
+    }
+    .spk-hint {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .spk-phases {
+      display: grid;
+      grid-template-columns: 2fr 4fr 3fr;
+      gap: 6px;
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px;
+    }
+    .spk-phases li {
+      text-align: center;
+      padding: 10px 4px;
+      background: var(--surface-alt);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+    .spk-phases li small {
+      display: block;
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+    .spk-phases li.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+    .spk-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .spk-controls .btn-primary {
+      flex: 1;
+      min-width: 140px;
+    }
   </style>
 </head>
 <body>
@@ -790,6 +881,13 @@
         <span class="pill" id="stat-s5">尚未交卷</span>
       </div>
       <div class="stage-tab-title">📝 期末模擬考</div>
+    </button>
+    <button class="stage-tab" data-stage="6">
+      <div class="stage-tab-top">
+        <span>第六階段</span>
+        <span class="pill" id="stat-s6">0 / 11</span>
+      </div>
+      <div class="stage-tab-title">🎤 口說限時抽題</div>
     </button>
   </nav>
 
@@ -947,9 +1045,55 @@
       <div id="s5-container"></div>
     </section>
 
+    <!-- STAGE 6: TIMED SPEAKING -->
+    <section id="stage-6" class="stage-panel hidden">
+      <div class="card" style="max-width:820px; margin:0 auto;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <div>
+            <span class="lesson-tag" id="spk-lesson-tag">第五課</span>
+            <span style="margin-left:8px; font-weight:700; color:var(--text-muted);" id="spk-counter">第 1 題 / 共 11 題</span>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-sm" id="spk-read-lesson">📖 看本課課文</button>
+            <button class="btn btn-sm" id="spk-done">標記已練習</button>
+            <button class="btn btn-star btn-sm" id="spk-star">⭐ 標記難題</button>
+          </div>
+        </div>
+
+        <div class="spk-nav">
+          <button class="btn" id="spk-prev">⬅️ 上一題</button>
+          <select id="spk-pick" aria-label="選擇口說題目"></select>
+          <button class="btn" id="spk-next">下一題 ➡️</button>
+        </div>
+
+        <div class="spk-question" id="spk-question"></div>
+        <div class="spk-grammar-box">
+          <div style="font-size:0.82rem; font-weight:700; opacity:0.85;">試著用這些語法回答</div>
+          <strong id="spk-grammar" style="font-size:1.08rem;"></strong>
+        </div>
+
+        <div class="spk-clock-row">
+          <time class="spk-clock" id="spk-clock">01:30</time>
+          <span class="spk-hint" id="spk-hint">準備好就開始說</span>
+        </div>
+
+        <ol class="spk-phases" id="spk-phases">
+          <li>說看法<small>20 秒</small></li>
+          <li>舉例、說明理由<small>40 秒</small></li>
+          <li>做結論<small>30 秒</small></li>
+        </ol>
+
+        <div class="spk-controls">
+          <button class="btn btn-primary" id="spk-start">▶ 開始計時</button>
+          <button class="btn" id="spk-reset">🔄 重設</button>
+          <button class="btn" id="spk-random">🎲 隨機抽題</button>
+        </div>
+      </div>
+    </section>
+
     <div class="stage-pager" id="stagePager">
       <button class="btn" id="pagerPrev">⬅️ 上一階段</button>
-      <span style="font-weight:700; color:var(--text-muted);" id="pagerLabel">第 1 頁 / 共 4 頁</span>
+      <span style="font-weight:700; color:var(--text-muted);" id="pagerLabel">第 1 頁 / 共 6 頁</span>
       <button class="btn btn-primary" id="pagerNext">下一階段 ➡️</button>
     </div>
   </main>
@@ -1311,6 +1455,8 @@ let state = {
   s4Lesson: "L5",
   s4Answers: {},    // { rq5_1: "..." }
   s4Done: {},       // { rq5_1: true }
+  s6Index: 0,
+  s6Done: {},       // { spk1: true }
   starred: {},      // { id: true }
   exam: {
     hanzi: {},      // { eh1: "追求" }
@@ -1377,6 +1523,12 @@ function updateAllStats() {
       s5Pill.textContent = "尚未交卷";
     }
   }
+
+  const s6Pill = document.getElementById("stat-s6");
+  if (s6Pill) {
+    const s6Count = Object.keys(state.s6Done || {}).filter(k => state.s6Done[k]).length;
+    s6Pill.textContent = `${s6Count} / ${SPEAKING_QUESTIONS.length}`;
+  }
 }
 
 function getReviewItemIds() {
@@ -1397,14 +1549,14 @@ let s1ActiveCharIdx = 0;
 let s1StrokeStacks = [];
 
 function goToStage(num, updateHash = true) {
-  const n = Math.min(5, Math.max(1, Number(num) || 1));
+  const n = Math.min(6, Math.max(1, Number(num) || 1));
   state.stage = n;
   document.querySelectorAll(".stage-tab").forEach(t => t.classList.toggle("active", Number(t.dataset.stage) === n));
   document.querySelectorAll(".stage-panel").forEach(p => p.classList.add("hidden"));
   document.getElementById(`stage-${n}`).classList.remove("hidden");
-  document.getElementById("pagerLabel").textContent = `第 ${n} 頁 / 共 5 頁`;
+  document.getElementById("pagerLabel").textContent = `第 ${n} 頁 / 共 6 頁`;
   document.getElementById("pagerPrev").disabled = n === 1;
-  document.getElementById("pagerNext").disabled = n === 5;
+  document.getElementById("pagerNext").disabled = n === 6;
   if (updateHash && location.hash !== `#stage${n}`) {
     history.replaceState(null, "", `#stage${n}`);
   }
@@ -1418,7 +1570,7 @@ document.querySelectorAll(".stage-tab").forEach(btn => {
 document.getElementById("pagerPrev").addEventListener("click", () => goToStage(state.stage - 1));
 document.getElementById("pagerNext").addEventListener("click", () => goToStage(state.stage + 1));
 window.addEventListener("hashchange", () => {
-  const m = location.hash.match(/^#stage([1-5])$/);
+  const m = location.hash.match(/^#stage([1-6])$/);
   if (m) goToStage(Number(m[1]), false);
 });
 
@@ -2051,6 +2203,12 @@ document.getElementById("btnOpenReview").addEventListener("click", () => {
       rItems.forEach(q => { html += `<li><span class="lesson-tag ${q.lesson.toLowerCase()}">${q.lesson}</span> ${q.q}<br><span style="color:var(--primary-dark);">參考答案：${q.ans}</span></li>`; });
       html += `</ul>`;
     }
+    const spkItems = SPEAKING_QUESTIONS.filter(q => ids.has(q.id));
+    if (spkItems.length) {
+      html += `<h3>🎤 第六階段：口說難題 (${spkItems.length})</h3><ul>`;
+      spkItems.forEach(q => { html += `<li><span class="lesson-tag ${q.lesson.toLowerCase()}">${q.lesson}</span> ${q.q}<br><span style="color:var(--primary-dark);">建議語法：${q.grammar}</span></li>`; });
+      html += `</ul>`;
+    }
     body.innerHTML = html;
   }
   document.getElementById("reviewModal").classList.add("open");
@@ -2474,16 +2632,158 @@ document.getElementById("exam-reset").addEventListener("click", () => {
   }
 });
 
+// ==================== STAGE 6: TIMED SPEAKING ====================
+const SPEAKING_QUESTIONS = [
+  { id:"spk1", lesson:"L5", q:"你覺得「流行」和「經典」有什麼不一樣？請從服裝、音樂或日常生活裡舉一個例子說明。", grammar:"拿……來說、往往" },
+  { id:"spk2", lesson:"L5", q:"現在很多年輕人喜歡「復古風」（例如復古服飾、老派咖啡廳或黑膠唱片）。你覺得大家喜歡復古風，主要是因為「懷念過去」還是「覺得很有創意」？為什麼？", grammar:"往往、就算……，也……" },
+  { id:"spk3", lesson:"L5", q:"有人說「不要盲目追隨流行，適合自己的風格才是最重要的」，你同意嗎？如果你喜歡的東西現在不流行了，你還會繼續使用嗎？", grammar:"就算……，也……、拿……來說" },
+  { id:"spk4", lesson:"L6", q:"在超市買菜或買水果時，你會比較想買「進口的」，還是「當地生產的」？請從價格、新鮮度或環境影響來談談。", grammar:"由於……的關係、此外" },
+  { id:"spk5", lesson:"L6", q:"台灣推動「地產地消」對消費者和當地小農各有什麼好處？如果你住的城市也推行地產地消，會有什麼限制或困難嗎？", grammar:"此外、不論……，都……" },
+  { id:"spk6", lesson:"L6", q:"為了減少「食物里程」和運輸造成的汙染，有些人只吃當季、當地的食物；但也有人覺得這樣選擇太少了。你怎麼看這兩種想法？", grammar:"不論……，都……、由於……的關係" },
+  { id:"spk7", lesson:"L7", q:"洛克菲勒認為「收入只不過是工作的副產品而已」，工作更重要的是「實現自我」和「成就事業的機會」。你同意他的看法嗎？對你來說，一份好工作最重要的是什麼？", grammar:"只不過……而已、把……當作……" },
+  { id:"spk8", lesson:"L7", q:"工作時間常常占了我們每天生活的三分之一。如果一份工作「錢多事少離家近」，但你一點熱情也沒有，你會選擇這份工作嗎？為什麼？", grammar:"……占……的三分之一、把……當作……" },
+  { id:"spk9", lesson:"L8", q:"好朋友曾經失約，後來向你道歉。你願意再把一筆積蓄交給他一起做生意嗎？什麼條件會讓你重新信任他？", grammar:"為了……，就……、……，才……" },
+  { id:"spk10", lesson:"L8", q:"改編〈林投樹下的身影〉時，你會保留悲劇，還是改成快樂結局？你想讓觀眾害怕，還是理解昭娘的遭遇？請說明你的選擇和理由。", grammar:"竟然、就算……，也……" },
+  { id:"spk11", lesson:"L8", q:"如果由你改編，讓周亞思道歉並願意還錢，你會保留昭娘報復的結局，還是改成別的結局？怎樣才算公平？請先說明這是你的改編，再說理由。", grammar:"就算……，也……、為了……，就……" }
+];
+
+let spkLeft = 90000;
+let spkEnd = 0;
+let spkTimer = null;
+
+function renderSpeakingClock() {
+  const sec = Math.ceil(spkLeft / 1000);
+  document.getElementById("spk-clock").textContent = "0" + Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+  const phase = sec > 70 ? 0 : sec > 30 ? 1 : 2;
+  document.querySelectorAll("#spk-phases li").forEach((li, i) => {
+    li.classList.toggle("active", i === phase && spkLeft > 0 && (spkTimer || spkLeft < 90000));
+  });
+  document.getElementById("spk-hint").textContent = !spkLeft
+    ? "時間到！"
+    : spkTimer
+      ? ["先說你的看法", "舉個例子，說明理由", "說說建議或做結論"][phase]
+      : spkLeft === 90000
+        ? "準備好就開始說"
+        : "已暫停";
+  document.getElementById("spk-start").textContent = spkTimer
+    ? "⏸ 暫停"
+    : !spkLeft
+      ? "🔄 再練一次"
+      : spkLeft === 90000
+        ? "▶ 開始計時"
+        : "▶ 繼續";
+}
+
+function stopSpeakingTimer(ms) {
+  clearInterval(spkTimer);
+  spkTimer = null;
+  spkLeft = ms;
+  renderSpeakingClock();
+}
+
+function tickSpeaking() {
+  spkLeft = Math.max(0, spkEnd - Date.now());
+  if (!spkLeft) stopSpeakingTimer(0);
+  else renderSpeakingClock();
+}
+
+function renderStage6(resetTimer = true) {
+  if (resetTimer) stopSpeakingTimer(90000);
+  const pick = document.getElementById("spk-pick");
+  pick.innerHTML = "";
+  SPEAKING_QUESTIONS.forEach((item, i) => {
+    const icon = state.s6Done && state.s6Done[item.id] ? "✅ " : "";
+    const opt = new Option(`${icon}第 ${i + 1} 題 · ${item.lesson}`, i);
+    if (i === state.s6Index) opt.selected = true;
+    pick.add(opt);
+  });
+
+  const cur = SPEAKING_QUESTIONS[state.s6Index] || SPEAKING_QUESTIONS[0];
+  const tag = document.getElementById("spk-lesson-tag");
+  tag.textContent = getLessonLabel(cur.lesson);
+  tag.className = "lesson-tag " + cur.lesson.toLowerCase();
+  document.getElementById("spk-counter").textContent = `第 ${state.s6Index + 1} 題 / 共 ${SPEAKING_QUESTIONS.length} 題`;
+  document.getElementById("spk-question").textContent = cur.q;
+  document.getElementById("spk-grammar").textContent = cur.grammar;
+  document.getElementById("spk-prev").disabled = state.s6Index === 0;
+  document.getElementById("spk-next").disabled = state.s6Index === SPEAKING_QUESTIONS.length - 1;
+
+  const isDone = !!(state.s6Done && state.s6Done[cur.id]);
+  const doneBtn = document.getElementById("spk-done");
+  doneBtn.className = "btn btn-sm" + (isDone ? " btn-success" : "");
+  doneBtn.textContent = isDone ? "✅ 已練習" : "標記已練習";
+
+  const starBtn = document.getElementById("spk-star");
+  starBtn.classList.toggle("starred", !!state.starred[cur.id]);
+  starBtn.textContent = state.starred[cur.id] ? "⭐ 已標記難題" : "⭐ 標記難題";
+}
+
+document.getElementById("spk-start").addEventListener("click", () => {
+  if (spkTimer) return stopSpeakingTimer(Math.max(0, spkEnd - Date.now()));
+  spkEnd = Date.now() + (spkLeft || 90000);
+  spkTimer = setInterval(tickSpeaking, 200);
+  tickSpeaking();
+});
+document.getElementById("spk-reset").addEventListener("click", () => stopSpeakingTimer(90000));
+document.getElementById("spk-pick").addEventListener("change", (e) => {
+  state.s6Index = Number(e.target.value);
+  saveState();
+  renderStage6(true);
+});
+document.getElementById("spk-prev").addEventListener("click", () => {
+  if (state.s6Index > 0) {
+    state.s6Index--;
+    saveState();
+    renderStage6(true);
+  }
+});
+document.getElementById("spk-next").addEventListener("click", () => {
+  if (state.s6Index < SPEAKING_QUESTIONS.length - 1) {
+    state.s6Index++;
+    saveState();
+    renderStage6(true);
+  }
+});
+document.getElementById("spk-random").addEventListener("click", () => {
+  const n = SPEAKING_QUESTIONS.length;
+  state.s6Index = (state.s6Index + 1 + Math.floor(Math.random() * (n - 1))) % n;
+  saveState();
+  renderStage6(true);
+});
+document.getElementById("spk-done").addEventListener("click", () => {
+  if (!state.s6Done) state.s6Done = {};
+  const cur = SPEAKING_QUESTIONS[state.s6Index];
+  state.s6Done[cur.id] = !state.s6Done[cur.id];
+  saveState();
+  renderStage6(false);
+});
+document.getElementById("spk-star").addEventListener("click", () => {
+  const cur = SPEAKING_QUESTIONS[state.s6Index];
+  state.starred[cur.id] = !state.starred[cur.id];
+  saveState();
+  renderStage6(false);
+});
+document.getElementById("spk-read-lesson").addEventListener("click", () => {
+  const cur = SPEAKING_QUESTIONS[state.s6Index];
+  state.s4Lesson = cur.lesson;
+  document.querySelectorAll("#s4-filters .filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === cur.lesson));
+  renderStage4();
+  goToStage(4);
+});
+
 // ==================== INIT ====================
 loadState();
 if (!state.exam) state.exam = { hanzi: {}, cloze: {}, mc: {}, open: {}, openScore: {}, submitted: false };
-const hashMatch = location.hash.match(/^#stage([1-5])$/);
+if (!state.s6Done) state.s6Done = {};
+if (typeof state.s6Index !== "number") state.s6Index = 0;
+const hashMatch = location.hash.match(/^#stage([1-6])$/);
 goToStage(hashMatch ? Number(hashMatch[1]) : state.stage, false);
 renderStage1();
 renderStage2();
 renderStage3();
 renderStage4();
 renderStage5();
+renderStage6(true);
 updateAllStats();
 </script>
 </body>

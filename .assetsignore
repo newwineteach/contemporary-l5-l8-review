@@ -4,3 +4,4 @@ wrangler.jsonc
 worker.js
 .gitignore
 README.md
+*.bak-*

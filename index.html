@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>當代社會剪影 L5–L8 期末考四階段複習</title>
+  <title>當代社會剪影 L5–L8 期末考六階段複習</title>
   <style>
     :root {
       --bg: #f7f5f0;
@@ -1166,9 +1166,12 @@
     </section>
 
     <div class="stage-pager hidden" id="stagePager" style="justify-content:center;">
+      <button class="btn btn-primary hidden" id="pagerNextLesson" style="min-width:240px; font-size:1rem; padding:12px 24px;"></button>
       <button class="btn btn-primary" id="pagerNext" style="min-width:240px; font-size:1rem; padding:12px 24px;">🎉 本階段已完成！進入下一階段 ➡️</button>
     </div>
   </main>
+
+  <footer style="text-align:center; color:var(--text-muted); font-size:0.85rem; padding:0 0 28px;">劉欣怡與AI協作</footer>
 
   <!-- REVIEW MODAL -->
   <div class="modal-backdrop" id="reviewModal">
@@ -1648,6 +1651,28 @@ function updateAllStats() {
   updateStagePager();
 }
 
+const STAGE_LESSONS = ["L5", "L6", "L7", "L8"];
+const LESSON_ZH = { L5: "第五課", L6: "第六課", L7: "第七課", L8: "第八課" };
+function isLessonDone(n) {
+  if (n === 2) {
+    const data = CLOZE_SETS[state.s2Lesson];
+    return !!(data && state.s2Checked[state.s2Lesson] && data.items.every(it => !!state.s2Answers[it.id]));
+  }
+  if (n === 4) {
+    const data = READING_LESSONS[state.s4Lesson];
+    return !!(data && data.questions.every(q => !!state.s4Done[q.id]));
+  }
+  return false;
+}
+// 第二、四階段：本課做完、還不是最後一課時，下一課是哪一課
+function nextLessonOf(n) {
+  if (n !== 2 && n !== 4) return null;
+  const cur = n === 2 ? state.s2Lesson : state.s4Lesson;
+  const i = STAGE_LESSONS.indexOf(cur);
+  if (i < 0 || i >= STAGE_LESSONS.length - 1 || !isLessonDone(n)) return null;
+  return STAGE_LESSONS[i + 1];
+}
+
 function isStageCompleted(n) {
   if (n === 1) {
     const list = getFilteredHanzi();
@@ -1655,8 +1680,8 @@ function isStageCompleted(n) {
     return state.s1Index >= list.length - 1 || list.every(w => !!state.s1Status[w.id]);
   }
   if (n === 2) {
-    const data = CLOZE_SETS[state.s2Lesson];
-    return !!(state.s2Checked[state.s2Lesson] && data.items.every(it => !!state.s2Answers[it.id]));
+    // 第二階段：做完本課出現「下一課」；做到最後一課（第八課）完成才出現「進入下一階段」
+    return isLessonDone(2) && state.s2Lesson === STAGE_LESSONS[STAGE_LESSONS.length - 1];
   }
   if (n === 3) {
     let groups = GRAMMAR_GROUPS;
@@ -1667,8 +1692,7 @@ function isStageCompleted(n) {
     return qs.length > 0 && qs.every(q => !!state.s3Done[q.id]);
   }
   if (n === 4) {
-    const data = READING_LESSONS[state.s4Lesson];
-    return data.questions.every(q => !!state.s4Done[q.id]);
+    return isLessonDone(4) && state.s4Lesson === STAGE_LESSONS[STAGE_LESSONS.length - 1];
   }
   if (n === 5) {
     return !!(state.exam && state.exam.submitted);
@@ -1680,7 +1704,12 @@ function updateStagePager() {
   const pager = document.getElementById("stagePager");
   if (!pager) return;
   const done = state.stage < 6 && isStageCompleted(state.stage);
-  pager.classList.toggle("hidden", !done);
+  const nextL = nextLessonOf(state.stage);
+  const lessonBtn = document.getElementById("pagerNextLesson");
+  lessonBtn.classList.toggle("hidden", !nextL);
+  if (nextL) lessonBtn.textContent = `✅ 本課完成！下一課：${LESSON_ZH[nextL]} ➡️`;
+  document.getElementById("pagerNext").classList.toggle("hidden", !done);
+  pager.classList.toggle("hidden", !done && !nextL);
 }
 
 function getReviewItemIds() {
@@ -1718,6 +1747,18 @@ document.querySelectorAll(".stage-tab").forEach(btn => {
   btn.addEventListener("click", () => goToStage(btn.dataset.stage));
 });
 document.getElementById("pagerNext").addEventListener("click", () => goToStage(state.stage + 1));
+document.getElementById("pagerNextLesson").addEventListener("click", () => {
+  const n = state.stage, nextL = nextLessonOf(n);
+  if (!nextL) return;
+  const b = document.querySelector(`#s${n}-filters .filter-btn[data-filter="${nextL}"]`);
+  if (b) b.click();
+  updateStagePager();
+  document.getElementById(`stage-${n}`).scrollIntoView({ behavior: "smooth" });
+});
+// 換課後重新判斷最下方按鈕
+document.addEventListener("click", e => {
+  if (e.target.closest("#s2-filters .filter-btn, #s4-filters .filter-btn")) setTimeout(updateStagePager, 0);
+});
 window.addEventListener("hashchange", () => {
   const m = location.hash.match(/^#stage([1-6])$/);
   if (m) goToStage(Number(m[1]), false);
